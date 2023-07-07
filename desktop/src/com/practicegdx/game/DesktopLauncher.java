@@ -10,6 +10,6 @@ public class DesktopLauncher {
 		config.setForegroundFPS(60);
 		config.setTitle("Starfish Game");
 		config.setWindowedMode(800, 600);
-		new Lwjgl3Application(new PracticeGDXBeta(), config);
+		new Lwjgl3Application(new StarfishGame(), config);
 	}
 }

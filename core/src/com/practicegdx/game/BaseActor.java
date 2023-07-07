@@ -1,9 +1,11 @@
 package com.practicegdx.game;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.math.Intersector;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Polygon;
+import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.graphics.Color;
@@ -15,6 +17,9 @@ import com.badlogic.gdx.graphics.g2d.Animation.PlayMode;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.viewport.Viewport;
+
+import java.util.ArrayList;
 
 /**
  * Extend functionality of the LibGDX Actor class
@@ -30,6 +35,7 @@ public class BaseActor extends Actor {
     private float maxSpeed;
     private  float deceleration;
     private Polygon boundaryPolygon;
+    private static Rectangle worldBounds;
 
     public BaseActor(float x, float y, Stage s) {
         // call constructor from Actor class
@@ -45,6 +51,7 @@ public class BaseActor extends Actor {
         acceleration = 0;
         maxSpeed = 1000;
         deceleration = 0;
+        boundaryPolygon = null;
     }
 
     public void setAnimation(Animation<TextureRegion> anim) {
@@ -65,7 +72,7 @@ public class BaseActor extends Actor {
 
     public void act(float dt) {
         super.act(dt);
-        if(animationPaused)
+        if(!animationPaused)
             elapsedTime += dt;
     }
 
@@ -82,12 +89,12 @@ public class BaseActor extends Actor {
                     getScaleX(), getScaleY(), getRotation());
     }
 
-    public Animation<TextureRegion> loadAnimationFromFiles(String[] filenames, float frameDuration, boolean loop) {
-        int fileCount = filenames.length;
+    public Animation<TextureRegion> loadAnimationFromFiles(String[] fileNames, float frameDuration, boolean loop) {
+        int fileCount = fileNames.length;
         Array<TextureRegion> textureArray = new Array<TextureRegion>();
 
         for(int n=0; n<fileCount; n++) {
-            String fileName = filenames[n];
+            String fileName = fileNames[n];
             Texture texture = new Texture(Gdx.files.internal(fileName));
             texture.setFilter(TextureFilter.Linear, TextureFilter.Linear);
             textureArray.add(new TextureRegion(texture));
@@ -264,5 +271,83 @@ public class BaseActor extends Actor {
 
     public void setOpacity(float opacity) {
         this.getColor().a = opacity;
+    }
+
+    public Vector2 preventOverlap(BaseActor other) {
+        Polygon poly1 = this.getBoundaryPolygon();
+        Polygon poly2 = other.getBoundaryPolygon();
+
+        // initial test to improve performance
+        if(!poly1.getBoundingRectangle().overlaps(poly2.getBoundingRectangle()))
+            return null;
+
+        Intersector.MinimumTranslationVector mtv = new Intersector.MinimumTranslationVector();
+        boolean polygonOverlap = Intersector.overlapConvexPolygons(poly1, poly2, mtv);
+
+        if(!polygonOverlap)
+            return null;
+        this.moveBy(mtv.normal.x * mtv.depth, mtv.normal.y * mtv.depth);
+        return mtv.normal;
+    }
+
+    public static ArrayList<BaseActor> getList(Stage stage, String className) {
+        ArrayList<BaseActor> list = new ArrayList<BaseActor>();
+        Class theClass = null;
+        try
+        {
+            theClass = Class.forName(className);
+        }
+        catch (Exception error)
+        {
+            error.printStackTrace();
+        }
+
+        for(Actor a: stage.getActors()) {
+            if(theClass.isInstance(a))
+                list.add((BaseActor) a);
+        }
+
+        return list;
+    }
+
+    public static int count(Stage stage, String className) {
+        return getList(stage, className).size();
+    }
+
+    public static void setWorldBounds(float width, float height) {
+        worldBounds = new Rectangle(0, 0, width, height);
+    }
+
+    public static void setWorldBounds(BaseActor ba) {
+        setWorldBounds(ba.getWidth(), ba.getHeight());
+    }
+
+    public void boundToWorld() {
+        // check left edge
+        if(getX() < 0)
+            setX(0);
+        // check right edge
+        if(getX() + getWidth() > worldBounds.width)
+            setX(worldBounds.width - getWidth());
+        // check bottom edge
+        if(getY() < 0)
+            setY(0);
+        // check top edge
+        if(getY() + getHeight() > worldBounds.height)
+            setY(worldBounds.height - getHeight());
+    }
+
+    public void alignCamera() {
+        Camera cam = this.getStage().getCamera();
+        Viewport v = this.getStage().getViewport();
+
+        // center camera on actor
+        cam.position.set(this.getX() + this.getOriginX(), this.getY() + this.getOriginY(), 0);
+
+        // bound camera to layout
+        cam.position.x = MathUtils.clamp(cam.position.x, cam.viewportWidth/2, worldBounds.width - cam.viewportWidth/2);
+        cam.position.y = MathUtils.clamp(cam.position.y, cam.viewportHeight/2, worldBounds.height - cam.viewportHeight/2);
+        cam.update();
+
     }
 }
