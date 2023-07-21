@@ -1,7 +1,7 @@
 package com.practicegdx.game;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
+import com.badlogic.gdx.Input.Keys;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 
 public class Turtle extends BaseActor {
@@ -9,26 +9,27 @@ public class Turtle extends BaseActor {
     public Turtle(float x, float y, Stage s) {
 
         super(x, y, s);
-        String[] fileNames = {"assets/turtle-1.png", "assets/turtle-2.png", "assets/turtle-3.png",
+        String[] filenames = {"assets/turtle-1.png", "assets/turtle-2.png", "assets/turtle-3.png",
                 "assets/turtle-4.png", "assets/turtle-5.png", "assets/turtle-6.png"};
 
-        setBoundaryPolygon(8);
-        loadAnimationFromFiles(fileNames, 0.1f, true);
+
+        loadAnimationFromFiles(filenames, 0.1f, true);
         setAcceleration(400);
         setMaxSpeed(100);
         setDeceleration(400);
+        setBoundaryPolygon(8);
     }
 
     public void act(float dt) {
         super.act(dt);
 
-        if(Gdx.input.isKeyPressed(Input.Keys.LEFT))
+        if(Gdx.input.isKeyPressed(Keys.LEFT))
             accelerateAtAngle(180);
-        if(Gdx.input.isKeyPressed(Input.Keys.RIGHT))
+        if(Gdx.input.isKeyPressed(Keys.RIGHT))
             accelerateAtAngle(0);
-        if(Gdx.input.isKeyPressed(Input.Keys.UP))
+        if(Gdx.input.isKeyPressed(Keys.UP))
             accelerateAtAngle(90);
-        if(Gdx.input.isKeyPressed(Input.Keys.DOWN))
+        if(Gdx.input.isKeyPressed(Keys.DOWN))
             accelerateAtAngle(270);
 
         applyPhysics(dt);

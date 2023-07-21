@@ -3,6 +3,7 @@ package com.practicegdx.game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Camera;
 import com.badlogic.gdx.math.Intersector;
+import com.badlogic.gdx.math.Intersector.MinimumTranslationVector;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Polygon;
 import com.badlogic.gdx.math.Rectangle;
@@ -18,7 +19,6 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.Viewport;
-
 import java.util.ArrayList;
 
 /**
@@ -183,7 +183,8 @@ public class BaseActor extends Actor {
     }
 
     public void accelerateAtAngle(float angle) {
-        accelerationVec.add(new Vector2(acceleration ,0).setAngleDeg(angle));
+        accelerationVec.add(
+                new Vector2(acceleration ,0).setAngleDeg(angle));
     }
 
     public void accelerateForward() {
@@ -281,7 +282,7 @@ public class BaseActor extends Actor {
         if(!poly1.getBoundingRectangle().overlaps(poly2.getBoundingRectangle()))
             return null;
 
-        Intersector.MinimumTranslationVector mtv = new Intersector.MinimumTranslationVector();
+        MinimumTranslationVector mtv = new MinimumTranslationVector();
         boolean polygonOverlap = Intersector.overlapConvexPolygons(poly1, poly2, mtv);
 
         if(!polygonOverlap)
@@ -290,27 +291,26 @@ public class BaseActor extends Actor {
         return mtv.normal;
     }
 
-    public static ArrayList<BaseActor> getList(Stage stage, String className) {
+    public static ArrayList<BaseActor> getList(Stage stage, String className)
+    {
         ArrayList<BaseActor> list = new ArrayList<BaseActor>();
+
         Class theClass = null;
         try
-        {
-            theClass = Class.forName(className);
-        }
+        {  theClass = Class.forName(className);  }
         catch (Exception error)
-        {
-            error.printStackTrace();
-        }
+        {  error.printStackTrace();  }
 
-        for(Actor a: stage.getActors()) {
-            if(theClass.isInstance(a))
-                list.add((BaseActor) a);
+        for (Actor a : stage.getActors())
+        {
+            if ( theClass.isInstance( a ) )
+                list.add( (BaseActor)a );
         }
 
         return list;
     }
-
-    public static int count(Stage stage, String className) {
+    public static int count(Stage stage, String className)
+    {
         return getList(stage, className).size();
     }
 

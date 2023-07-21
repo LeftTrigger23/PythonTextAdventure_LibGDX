@@ -10,9 +10,9 @@ public class Starfish extends BaseActor {
         super(x, y, s);
         loadTexture("assets/starfish.png");
 
-        setBoundaryPolygon(8);
         Action spin = Actions.rotateBy(30, 1);
         this.addAction(Actions.forever(spin));
+        setBoundaryPolygon(8);
         collected = false;
     }
 }

@@ -1,7 +1,7 @@
 package com.practicegdx.game;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
+import com.badlogic.gdx.Input.Keys;
 
 public class MenuScreen extends BaseScreen {
 
@@ -23,7 +23,7 @@ public class MenuScreen extends BaseScreen {
     }
 
     public void update(float dt) {
-        if(Gdx.input.isKeyPressed(Input.Keys.S))
+        if(Gdx.input.isKeyPressed(Keys.S))
             StarfishGame.setActiveScreen(new LevelScreen());
     }
 }
