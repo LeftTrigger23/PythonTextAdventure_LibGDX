@@ -2,6 +2,8 @@ package com.practicegdx.game;
 
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
+//import com.badlogic.gdx.backends.lwjgl.LwjglApplication;
+//import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
 
 // Please note that on macOS your application needs to be started with the -XstartOnFirstThread JVM argument
@@ -12,6 +14,14 @@ public class DesktopLauncher {
 		config.setTitle("Starfish Game");
 		config.setWindowedMode(800, 600);
 		new Lwjgl3Application(new StarfishGame(), config);
+
+//		LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
+//		config.foregroundFPS = 60;
+//		config.title = "Starfish Game";
+//		config.width = 800;
+//		config.height = 600;
+//		config.forceExit = false;
+//		new LwjglApplication(new StarfishGame(), config);
 
 	}
 }

@@ -93,4 +93,9 @@ public class LevelScreen extends BaseScreen {
 
         starfishLabel.setText("Starfish Left: " + BaseActor.count(mainStage, "Starfish"));
     }
+
+    @Override
+    public boolean scrolled(float amountX, float amountY) {
+        return false;
+    }
 }

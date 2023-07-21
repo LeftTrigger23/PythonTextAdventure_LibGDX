@@ -297,7 +297,7 @@ public class BaseActor extends Actor {
 
         Class theClass = null;
         try
-        {  theClass = Class.forName(className);  }
+        {  theClass = Class.forName("com.practicegdx.game." + className);  }
         catch (Exception error)
         {  error.printStackTrace();  }
 

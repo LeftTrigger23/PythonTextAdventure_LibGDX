@@ -41,6 +41,7 @@ public abstract class BaseGame extends Game {
         fontParameters.magFilter = TextureFilter.Linear;
 
         BitmapFont customFont = fontGenerator.generateFont(fontParameters);
+        labelStyle = new Label.LabelStyle();
         labelStyle.font = customFont;
     }
 }

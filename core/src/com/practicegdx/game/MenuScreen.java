@@ -26,4 +26,9 @@ public class MenuScreen extends BaseScreen {
         if(Gdx.input.isKeyPressed(Keys.S))
             StarfishGame.setActiveScreen(new LevelScreen());
     }
+
+    @Override
+    public boolean scrolled(float amountX, float amountY) {
+        return false;
+    }
 }
