@@ -322,6 +322,10 @@ public class BaseActor extends Actor {
         setWorldBounds(ba.getWidth(), ba.getHeight());
     }
 
+    public static Rectangle getWorldBounds() {
+        return worldBounds;
+    }
+
     public void boundToWorld() {
         // check left edge
         if(getX() < 0)
@@ -349,5 +353,19 @@ public class BaseActor extends Actor {
         cam.position.y = MathUtils.clamp(cam.position.y, cam.viewportHeight/2, worldBounds.height - cam.viewportHeight/2);
         cam.update();
 
+    }
+
+    public boolean isWithinDistance(float distance, BaseActor other) {
+        Polygon poly1 = this.getBoundaryPolygon();
+        float scaleX = (this.getWidth() + 2 * distance) / this.getWidth();
+        float scaleY = (this.getHeight() + 2 * distance) / this.getHeight();
+        poly1.setScale(scaleX, scaleY);
+
+        Polygon poly2 = other.getBoundaryPolygon();
+        // initial test to improve performance
+        if(!poly1.getBoundingRectangle().overlaps(poly2.getBoundingRectangle()))
+            return false;
+
+        return Intersector.overlapConvexPolygons(poly1, poly2);
     }
 }
