@@ -39,10 +39,22 @@ public class MenuScreen extends BaseScreen {
             return false;
         });
 
-        uiTable.add(title).colspan(2);
+        TextButton creditButton = new TextButton("Credits", BaseGame.textButtonStyle);
+
+        creditButton.addListener((Event e) ->
+        {
+            if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
+                return false;
+
+            StarfishGame.setActiveScreen(new CreditScreen());
+            return false;
+        });
+
+        uiTable.add(title).colspan(3);
         uiTable.row();
         uiTable.add(startButton);
         uiTable.add(quitButton);
+        uiTable.add(creditButton);
     }
 
     public void update(float dt) {
@@ -53,8 +65,15 @@ public class MenuScreen extends BaseScreen {
     public boolean keyDown(int keyCode) {
         if(Gdx.input.isKeyPressed(Keys.ENTER))
             StarfishGame.setActiveScreen(new LevelScreen());
-        if(Gdx.input.isKeyPressed(Keys.ESCAPE))
+        if(Gdx.input.isKeyPressed(Keys.ESCAPE) || Gdx.input.isKeyPressed(Keys.Q))
             Gdx.app.exit();
+        if(Gdx.input.isKeyPressed(Keys.C))
+            StarfishGame.setActiveScreen(new CreditScreen());
+        return false;
+    }
+
+    @Override
+    public boolean touchCancelled(int screenX, int screenY, int pointer, int button) {
         return false;
     }
 

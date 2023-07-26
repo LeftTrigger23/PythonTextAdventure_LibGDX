@@ -18,8 +18,7 @@ public class DialogBox extends BaseActor {
         dialogLabel.setAlignment(Align.topLeft);
         dialogLabel.setPosition(padding, padding);
         this.setDialogSize(getWidth(), getHeight());
-        s.addActor(dialogLabel);
-        //this.addActor(dialogLabel);
+        this.addActor(dialogLabel);
     }
 
     public void setDialogSize(float width, float height) {

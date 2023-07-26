@@ -33,8 +33,7 @@ public class StoryScreen extends BaseScreen {
         continueKey.setSize(32, 32);
         continueKey.setVisible(false);
 
-        //dialogBox.addActor(continueKey);
-        uiStage.addActor(continueKey);
+        dialogBox.addActor(continueKey);
         continueKey.setPosition(dialogBox.getWidth() - continueKey.getWidth(), 0);
 
         scene = new Scene();
@@ -71,6 +70,11 @@ public class StoryScreen extends BaseScreen {
         if(keyCode == Input.Keys.C && continueKey.isVisible())
             scene.loadNextSegment();
 
+        return false;
+    }
+
+    @Override
+    public boolean touchCancelled(int screenX, int screenY, int pointer, int button) {
         return false;
     }
 

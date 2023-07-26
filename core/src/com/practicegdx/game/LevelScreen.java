@@ -19,7 +19,7 @@ public class LevelScreen extends BaseScreen {
 
     public void initialize() {
         BaseActor ocean =  new BaseActor(0, 0, mainStage);
-        ocean.loadTexture("assets/water.jpg");
+        ocean.loadTexture("assets/water-border.jpg");
         ocean.setSize(1200, 900);
         BaseActor.setWorldBounds(ocean);
 
@@ -39,7 +39,7 @@ public class LevelScreen extends BaseScreen {
         Sign sign2 = new Sign(600, 300, mainStage);
         sign2.setText("East Starfish Bay");
 
-        dialogBox = new DialogBox(0, 0, mainStage);
+        dialogBox = new DialogBox(0, 0, uiStage);
         dialogBox.setBackgroundColor(Color.TAN);
         dialogBox.setFontColor(Color.BROWN);
         dialogBox.setDialogSize(600, 100);
@@ -77,6 +77,9 @@ public class LevelScreen extends BaseScreen {
         uiTable.add(starfishLabel).top();
         uiTable.add().expandX().expandY();
         uiTable.add(restartButton).top();
+
+        uiTable.row();
+        uiTable.add(dialogBox).colspan(3);
     }
 
     public void update(float dt) {
@@ -126,6 +129,11 @@ public class LevelScreen extends BaseScreen {
                 sign.setViewing(false);
             }
         }
+    }
+
+    @Override
+    public boolean touchCancelled(int screenX, int screenY, int pointer, int button) {
+        return false;
     }
 
     @Override
