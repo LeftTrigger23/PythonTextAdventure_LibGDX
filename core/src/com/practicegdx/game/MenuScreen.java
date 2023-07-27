@@ -58,12 +58,11 @@ public class MenuScreen extends BaseScreen {
     }
 
     public void update(float dt) {
-        if(Gdx.input.isKeyPressed(Keys.S))
-            StarfishGame.setActiveScreen(new LevelScreen());
+
     }
 
     public boolean keyDown(int keyCode) {
-        if(Gdx.input.isKeyPressed(Keys.ENTER))
+        if(Gdx.input.isKeyPressed(Keys.ENTER) || Gdx.input.isKeyPressed(Keys.S))
             StarfishGame.setActiveScreen(new LevelScreen());
         if(Gdx.input.isKeyPressed(Keys.ESCAPE) || Gdx.input.isKeyPressed(Keys.Q))
             Gdx.app.exit();

@@ -8,19 +8,20 @@ public class StoryScreen extends BaseScreen {
 
     Scene scene;
     BaseActor continueKey;
+    DialogBox dialogBox;
+    Background background;
+    BaseActor turtle;
 
     public void initialize() {
-        BaseActor background = new BaseActor(0, 0, mainStage);
-        background.loadTexture("assets/oceanside.png");
-        background.setSize(800, 600);
+        background = new Background(0, 0, mainStage);
         background.setOpacity(0);
         BaseActor.setWorldBounds(background);
 
-        BaseActor turtle  = new BaseActor(0, 0, mainStage);
+        turtle  = new BaseActor(0, 0, mainStage);
         turtle.loadTexture("assets/turtle-big.png");
         turtle.setPosition(-turtle.getWidth(), 0);
 
-        DialogBox dialogBox = new DialogBox(0, 0, uiStage);
+        dialogBox = new DialogBox(0, 0, uiStage);
         dialogBox.setDialogSize(600, 200);
         dialogBox.setBackgroundColor(new Color(0.6f, 0.6f, 0.8f, 1));
         dialogBox.setFontScale(0.75f);
@@ -38,6 +39,14 @@ public class StoryScreen extends BaseScreen {
 
         scene = new Scene();
         mainStage.addActor(scene);
+
+        turtleStory();
+    }
+
+    public void turtleStory() {
+        background.setAnimation(background.oceanBackground);
+        scene.clearSegment();
+        dialogBox.setText("");
 
         scene.addSegment(new SceneSegment(background, Actions.fadeIn(1)));
         scene.addSegment(new SceneSegment(turtle, SceneActions.moveToScreenCenter(2)));
@@ -58,6 +67,8 @@ public class StoryScreen extends BaseScreen {
         scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
         scene.addSegment(new SceneSegment(turtle, SceneActions.moveToOutsideRight(1)));
         scene.addSegment(new SceneSegment(background, Actions.fadeOut(1)));
+
+        scene.start();
     }
 
     public void update(float dt) {
