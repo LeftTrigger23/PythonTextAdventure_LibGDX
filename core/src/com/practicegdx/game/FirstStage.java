@@ -56,8 +56,8 @@ public class FirstStage extends BaseScreen {
         scene.addSegment(new SceneSegment(background, Actions.fadeIn(1)));
         scene.addSegment(new SceneSegment(dialogBox, Actions.show()));
 
-        addText("Hello adventurer! Welcome to Python game!");
-        addText("What would you like to do right now?");
+        addText("Hello adventurer! Welcome to Python Text Adventure Game!");
+        addText("What would you like to learn right now?");
 
         scene.addSegment(new SceneSegment(background, Actions.fadeOut(1)));
         scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
