@@ -1,5 +1,6 @@
 package com.practicegdx.game;
 
+import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.scenes.scene2d.Action;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.utils.Align;
@@ -8,6 +9,14 @@ public class SceneActions extends Actions {
 
     public static Action setText(String s) {
         return new SetTextAction(s);
+    }
+
+    public static Action typeWriter(String s) {
+        return new TypeWriterAction(s);
+    }
+
+    public static Action setAnimation(Animation a) {
+        return new SetAnimationAction(a);
     }
 
     public static Action pause() {

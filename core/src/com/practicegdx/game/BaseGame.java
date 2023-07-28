@@ -19,6 +19,7 @@ public abstract class BaseGame extends Game {
 
     private static BaseGame game;
     public static Label.LabelStyle labelStyle;
+    public static Label.LabelStyle labelStyle1;
     public static TextButton.TextButtonStyle textButtonStyle;
 
     public BaseGame() {
@@ -48,6 +49,19 @@ public abstract class BaseGame extends Game {
         BitmapFont customFont = fontGenerator.generateFont(fontParameters);
         labelStyle = new Label.LabelStyle();
         labelStyle.font = customFont;
+
+        FreeTypeFontGenerator fontGenerator1 = new FreeTypeFontGenerator(Gdx.files.internal("assets/ChrustyRock.ttf"));
+
+        FreeTypeFontParameter fontParameters1 = new FreeTypeFontParameter();
+        fontParameters1.size = 48;
+        fontParameters1.color = Color.WHITE;
+        fontParameters1.borderStraight = true;
+        fontParameters1.minFilter = TextureFilter.Linear;
+        fontParameters1.magFilter = TextureFilter.Linear;
+
+        BitmapFont customFont1 = fontGenerator1.generateFont(fontParameters1);
+        labelStyle1 = new Label.LabelStyle();
+        labelStyle1.font = customFont1;
 
         textButtonStyle = new TextButton.TextButtonStyle();
         Texture buttonTex = new Texture(Gdx.files.internal("assets/button.png"));

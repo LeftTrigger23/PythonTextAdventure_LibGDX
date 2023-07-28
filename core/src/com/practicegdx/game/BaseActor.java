@@ -92,7 +92,7 @@ public class BaseActor extends Group {
 
     public Animation<TextureRegion> loadAnimationFromFiles(String[] fileNames, float frameDuration, boolean loop) {
         int fileCount = fileNames.length;
-        Array<TextureRegion> textureArray = new Array<TextureRegion>();
+        Array<TextureRegion> textureArray = new Array<>();
 
         for(int n=0; n<fileCount; n++) {
             String fileName = fileNames[n];
@@ -101,7 +101,7 @@ public class BaseActor extends Group {
             textureArray.add(new TextureRegion(texture));
         }
 
-        Animation<TextureRegion> anim = new Animation<TextureRegion>(frameDuration, textureArray);
+        Animation<TextureRegion> anim = new Animation<>(frameDuration, textureArray);
 
         if(loop)
             anim.setPlayMode(PlayMode.LOOP);
@@ -122,7 +122,7 @@ public class BaseActor extends Group {
 
         TextureRegion[][] temp = TextureRegion.split(texture, frameWidth, frameHeight);
 
-        Array<TextureRegion> textureArray = new Array<TextureRegion>();
+        Array<TextureRegion> textureArray = new Array<>();
 
         for(int r=0; r<rows; r++) {
             for(int c=0; c<cols; c++) {
@@ -130,7 +130,7 @@ public class BaseActor extends Group {
             }
         }
 
-        Animation<TextureRegion> anim = new Animation<TextureRegion>(frameDuration, textureArray);
+        Animation<TextureRegion> anim = new Animation<>(frameDuration, textureArray);
 
         if(loop)
             anim.setPlayMode(PlayMode.LOOP);
@@ -294,7 +294,7 @@ public class BaseActor extends Group {
 
     public static ArrayList<BaseActor> getList(Stage stage, String className)
     {
-        ArrayList<BaseActor> list = new ArrayList<BaseActor>();
+        ArrayList<BaseActor> list = new ArrayList<>();
 
         Class theClass = null;
         try

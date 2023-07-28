@@ -10,11 +10,13 @@ import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.Align;
 
 public class CreditScreen extends BaseScreen {
-    Background background;
+    BaseActor background;
     @Override
     public void initialize() {
 
-        background = new Background(0,0, mainStage);
+        background = new BaseActor(0,0, mainStage);
+        background.loadTexture("assets/credits.png");
+        background.setSize(800, 600);
         BaseActor.setWorldBounds(background);
 
         credits();
@@ -22,28 +24,30 @@ public class CreditScreen extends BaseScreen {
     }
 
     public void credits() {
-        background.setAnimation(background.creditsBackground);
 
         Label.LabelStyle labelStyle = BaseGame.labelStyle;
         labelStyle.fontColor = Color.CORAL;
 
-        Label titleLabel = new Label("Credits", labelStyle);
+        Label.LabelStyle customLabelStyle = BaseGame.labelStyle1;
+        customLabelStyle.fontColor = Color.BLACK;
+
+        Label titleLabel = new Label("Credits", customLabelStyle);
         titleLabel.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getWidth() / 12f);
         titleLabel.setPosition(0, Gdx.graphics.getHeight() - Gdx.graphics.getWidth() / 12f * 2);
         titleLabel.setAlignment(Align.center);
-        uiStage.addActor(titleLabel);
+        titleLabel.setFontScale(2.5f, 2.5f);
 
         Label personLabel1 = new Label("Showvik Das", labelStyle);
-        personLabel1.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getWidth() / 6f);
-        personLabel1.setPosition(0, Gdx.graphics.getHeight() - Gdx.graphics.getWidth() / 6f * 2);
+        personLabel1.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getWidth() / 5f);
+        personLabel1.setPosition(0, Gdx.graphics.getHeight() - Gdx.graphics.getWidth() / 5f * 2);
         personLabel1.setAlignment(Align.center);
-        uiStage.addActor(personLabel1);
+        personLabel1.setFontScale(0.65f, 0.65f);
 
         Label personLabel2 = new Label("Dr. Jeffery Clinton", labelStyle);
         personLabel2.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getWidth() / 4f);
         personLabel2.setPosition(0, Gdx.graphics.getHeight() - Gdx.graphics.getWidth() / 4f * 2);
         personLabel2.setAlignment(Align.center);
-        uiStage.addActor(personLabel2);
+        personLabel2.setFontScale(0.65f, 0.65f);
 
         TextButton menuButton = new TextButton("Menu", BaseGame.textButtonStyle);
 
@@ -67,12 +71,14 @@ public class CreditScreen extends BaseScreen {
             return false;
         });
 
-        menuButton.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getWidth() / 2.1f);
-        menuButton.setPosition(0, Gdx.graphics.getHeight() - Gdx.graphics.getWidth() / 2f * 2);
-        menuButton.align(Align.center);
 
-        gameButton.setPosition(0, Gdx.graphics.getHeight() - Gdx.graphics.getWidth() / 1.5f * 2);
-        gameButton.align(Align.center);
+        uiStage.addActor(titleLabel);
+        uiStage.addActor(personLabel1);
+        uiStage.addActor(personLabel2);
+
+
+        menuButton.setPosition(Gdx.graphics.getWidth() / 5f, Gdx.graphics.getWidth() / 8f);
+        gameButton.setPosition(Gdx.graphics.getWidth() / 1.75f, Gdx.graphics.getWidth() / 8f);
 
         uiStage.addActor(menuButton);
         uiStage.addActor(gameButton);
@@ -86,12 +92,10 @@ public class CreditScreen extends BaseScreen {
     }
 
     public boolean keyDown(int keyCode) {
-
+        if(keyCode == Input.Keys.M)
+            StarfishGame.setActiveScreen(new MenuScreen());
         if(keyCode == Input.Keys.G)
             StarfishGame.setActiveScreen(new LevelScreen());
-        if(keyCode == Input.Keys.E)
-            StarfishGame.setActiveScreen(new MenuScreen());
-
         return false;
     }
 
