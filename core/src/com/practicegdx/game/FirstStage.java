@@ -3,7 +3,11 @@ package com.practicegdx.game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.Event;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 
 public class FirstStage extends BaseScreen {
 
@@ -12,6 +16,8 @@ public class FirstStage extends BaseScreen {
     //BaseActor theEnd;
     Background background;
     DialogBox dialogBox;
+
+    Table buttonTable;
     @Override
     public void initialize() {
 
@@ -34,6 +40,16 @@ public class FirstStage extends BaseScreen {
 
         dialogBox.addActor(continueKey);
         continueKey.setPosition(dialogBox.getWidth() - continueKey.getWidth(), 0);
+
+        buttonTable = new Table();
+        buttonTable.setVisible(false);
+        buttonTable.setScale(0.5f);
+
+        uiTable.add().expandY();
+        uiTable.row();
+        uiTable.add(buttonTable);
+        uiTable.row();
+        //uiTable.add(dialogBox);
 
         scene = new Scene();
         mainStage.addActor(scene);
@@ -59,16 +75,86 @@ public class FirstStage extends BaseScreen {
         addText("Hello adventurer! Welcome to Python Text Adventure Game!");
         addText("What would you like to learn right now?");
 
-        scene.addSegment(new SceneSegment(background, Actions.fadeOut(1)));
-        scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
+
+        scene.addSegment(new SceneSegment(buttonTable, Actions.show()));
+
+        // options for players
+        TextButton option1 = new TextButton("Line Syntax", BaseGame.textButtonStyle);
+        option1.addListener(
+                (Event e) ->
+                {
+                    if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
+                        return false;
+                    scene.addSegment(new SceneSegment(buttonTable, Actions.hide()));
+                    addText("Great choice!");
+                    scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
+                    scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> { })));
+                    return false;
+                }
+        );
+
+        TextButton option2 = new TextButton("Names and Keywords", BaseGame.textButtonStyle);
+        option2.addListener(
+                (Event e) ->
+                {
+                    if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
+                        return false;
+                    scene.addSegment(new SceneSegment(buttonTable, Actions.hide()));
+                    addText("Great choice!");
+                    scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
+                    scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> { })));
+                    return false;
+                }
+        );
+
+        TextButton option3 = new TextButton("Basic Types", BaseGame.textButtonStyle);
+        option3.addListener(
+                (Event e) ->
+                {
+                    if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
+                        return false;
+                    scene.addSegment(new SceneSegment(buttonTable, Actions.hide()));
+                    addText("Great choice!");
+                    scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
+                    scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> { })));
+                    return false;
+                }
+        );
+
+        TextButton option4 = new TextButton("Numeric Types", BaseGame.textButtonStyle);
+        option4.addListener(
+                (Event e) ->
+                {
+                    if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
+                        return false;
+                    scene.addSegment(new SceneSegment(buttonTable, Actions.hide()));
+                    addText("Great choice!");
+                    scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
+                    scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> { })));
+                    return false;
+                }
+        );
+
+        buttonTable.clearChildren();
+        buttonTable.add(option1);
+        buttonTable.row();
+        buttonTable.add(option2);
+        buttonTable.row();
+        buttonTable.add(option3);
+        buttonTable.row();
+        buttonTable.add(option4);
 
         scene.start();
     }
 
     @Override
     public void update(float dt) {
-        if(scene.isSceneFinished())
-            BaseGame.setActiveScreen(new MenuScreen());
+//        if(scene.isSceneFinished())
+//            BaseGame.setActiveScreen(new MenuScreen());
     }
 
     public boolean keyDown(int keyCode) {
