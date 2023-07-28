@@ -24,7 +24,7 @@ public class MenuScreen extends BaseScreen {
            if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                return false;
 
-           StarfishGame.setActiveScreen(new LevelScreen());
+           StarfishGame.setActiveScreen(new FirstStage());
            return false;
         });
 
@@ -63,7 +63,7 @@ public class MenuScreen extends BaseScreen {
 
     public boolean keyDown(int keyCode) {
         if(Gdx.input.isKeyPressed(Keys.ENTER) || Gdx.input.isKeyPressed(Keys.S))
-            StarfishGame.setActiveScreen(new LevelScreen());
+            StarfishGame.setActiveScreen(new FirstStage());
         if(Gdx.input.isKeyPressed(Keys.ESCAPE) || Gdx.input.isKeyPressed(Keys.Q))
             Gdx.app.exit();
         if(Gdx.input.isKeyPressed(Keys.C))

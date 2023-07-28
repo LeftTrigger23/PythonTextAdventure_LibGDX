@@ -6,11 +6,13 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 public class Background extends BaseActor {
 
     public Animation oceanBackground;
+    public Animation firstStageBackground;
 
     public Background(float x, float y, Stage s) {
         super(x, y, s);
 
         oceanBackground = loadTexture("assets/oceanside.png");
+        firstStageBackground = loadTexture("assets/FirstStage.png");
 
         setSize(800, 600);
     }
