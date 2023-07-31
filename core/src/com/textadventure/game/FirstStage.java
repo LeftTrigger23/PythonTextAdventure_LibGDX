@@ -1,4 +1,4 @@
-package com.practicegdx.game;
+package com.textadventure.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;

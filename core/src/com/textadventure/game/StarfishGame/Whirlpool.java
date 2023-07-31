@@ -1,11 +1,12 @@
-package com.practicegdx.game;
+package com.textadventure.game.StarfishGame;
 
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.textadventure.game.BaseActor;
 
 public class Whirlpool extends BaseActor {
     public Whirlpool(float x, float y, Stage s) {
         super(x, y, s);
-        loadAnimationFromSheet("assets/whirlpool.png", 2, 5, 0.1f, false);
+        loadAnimationFromSheet("assets/StarfishGame/whirlpool.png", 2, 5, 0.1f, false);
     }
 
     public void act(float dt) {

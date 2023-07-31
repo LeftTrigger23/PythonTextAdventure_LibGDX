@@ -1,4 +1,4 @@
-package com.practicegdx.game;
+package com.textadventure.game;
 
 import com.badlogic.gdx.scenes.scene2d.Actor;
 

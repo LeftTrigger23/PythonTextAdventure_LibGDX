@@ -1,4 +1,4 @@
-package com.practicegdx.game;
+package com.textadventure.game;
 
 //import com.badlogic.gdx.backends.lwjgl3.Lwjgl3Application;
 //import com.badlogic.gdx.backends.lwjgl3.Lwjgl3ApplicationConfiguration;
@@ -17,11 +17,11 @@ public class DesktopLauncher {
 
 		LwjglApplicationConfiguration config = new LwjglApplicationConfiguration();
 		config.foregroundFPS = 60;
-		config.title = "Starfish Game";
+		config.title = "Python Text Adventure";
 		config.width = 800;
 		config.height = 600;
 		config.forceExit = false;
-		new LwjglApplication(new StarfishGame(), config);
+		new LwjglApplication(new PythonTextAdventure(), config);
 
 	}
 }

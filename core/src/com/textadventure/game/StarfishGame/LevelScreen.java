@@ -1,4 +1,4 @@
-package com.practicegdx.game;
+package com.textadventure.game.StarfishGame;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -10,6 +10,11 @@ import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Button;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.utils.TextureRegionDrawable;
+import com.textadventure.game.BaseActor;
+import com.textadventure.game.BaseGame;
+import com.textadventure.game.BaseScreen;
+import com.textadventure.game.DialogBox;
+import com.textadventure.game.PythonTextAdventure;
 
 public class LevelScreen extends BaseScreen {
     private Turtle turtle;
@@ -19,7 +24,7 @@ public class LevelScreen extends BaseScreen {
 
     public void initialize() {
         BaseActor ocean =  new BaseActor(0, 0, mainStage);
-        ocean.loadTexture("assets/water-border.jpg");
+        ocean.loadTexture("assets/StarfishGame/water-border.jpg");
         ocean.setSize(1200, 900);
         BaseActor.setWorldBounds(ocean);
 
@@ -56,7 +61,7 @@ public class LevelScreen extends BaseScreen {
         starfishLabel.setColor(Color.CYAN);
 
         Button.ButtonStyle buttonStyle = new Button.ButtonStyle();
-        Texture buttonTex = new Texture(Gdx.files.internal("assets/undo.png"));
+        Texture buttonTex = new Texture(Gdx.files.internal("assets/StarfishGame/undo.png"));
         TextureRegion buttonRegion = new TextureRegion(buttonTex);
         buttonStyle.up = new TextureRegionDrawable(buttonRegion);
 
@@ -68,7 +73,7 @@ public class LevelScreen extends BaseScreen {
             if(!(e instanceof InputEvent) ||
             !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                 return false;
-            StarfishGame.setActiveScreen(new LevelScreen());
+            PythonTextAdventure.setActiveScreen(new LevelScreen());
             return false;
         }
         );
@@ -103,7 +108,7 @@ public class LevelScreen extends BaseScreen {
         if(BaseActor.count(mainStage, "Starfish") == 0 && !win) {
             win = true;
             BaseActor youWinMessage = new BaseActor(0, 0, mainStage);
-            youWinMessage.loadTexture("assets/you-win.png");
+            youWinMessage.loadTexture("assets/StarfishGame/you-win.png");
             youWinMessage.centerAtPosition(400, 300);
             youWinMessage.setOpacity(0);
             youWinMessage.addAction(Actions.delay(1));

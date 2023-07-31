@@ -1,4 +1,4 @@
-package com.practicegdx.game;
+package com.textadventure.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Camera;
@@ -298,7 +298,7 @@ public class BaseActor extends Group {
 
         Class theClass = null;
         try
-        {  theClass = Class.forName("com.practicegdx.game." + className);  }
+        {  theClass = Class.forName("com.textadventure.game" + className);  }
         catch (Exception error)
         {  error.printStackTrace();  }
 

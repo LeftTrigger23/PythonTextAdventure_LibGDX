@@ -1,4 +1,4 @@
-package com.practicegdx.game;
+package com.textadventure.game;
 
 public class TypeWriterAction extends  SetTextAction {
     private float elapsedTime;

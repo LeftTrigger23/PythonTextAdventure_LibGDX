@@ -1,6 +1,6 @@
-package com.practicegdx.game;
+package com.textadventure.game;
 
-public class StarfishGame extends BaseGame {
+public class PythonTextAdventure extends BaseGame {
     public void create() {
         super.create();
         setActiveScreen(new MenuScreen());

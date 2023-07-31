@@ -1,4 +1,4 @@
-package com.practicegdx.game;
+package com.textadventure.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -56,7 +56,7 @@ public class CreditScreen extends BaseScreen {
             if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                 return false;
 
-            StarfishGame.setActiveScreen(new MenuScreen());
+            PythonTextAdventure.setActiveScreen(new MenuScreen());
             return false;
         });
 
@@ -67,7 +67,7 @@ public class CreditScreen extends BaseScreen {
             if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                 return false;
 
-            StarfishGame.setActiveScreen(new LevelScreen());
+            PythonTextAdventure.setActiveScreen(new FirstStage());
             return false;
         });
 
@@ -93,9 +93,9 @@ public class CreditScreen extends BaseScreen {
 
     public boolean keyDown(int keyCode) {
         if(keyCode == Input.Keys.M)
-            StarfishGame.setActiveScreen(new MenuScreen());
+            PythonTextAdventure.setActiveScreen(new MenuScreen());
         if(keyCode == Input.Keys.G)
-            StarfishGame.setActiveScreen(new LevelScreen());
+            PythonTextAdventure.setActiveScreen(new FirstStage());
         return false;
     }
 

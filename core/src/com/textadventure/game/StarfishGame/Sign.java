@@ -1,6 +1,7 @@
-package com.practicegdx.game;
+package com.textadventure.game.StarfishGame;
 
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.textadventure.game.BaseActor;
 
 public class Sign extends BaseActor {
 
@@ -11,7 +12,7 @@ public class Sign extends BaseActor {
 
     public Sign(float x, float y, Stage s) {
         super(x, y, s);
-        loadTexture("assets/sign.png");
+        loadTexture("assets/StarfishGame/sign.png");
         text = " ";
         viewing = false;
     }

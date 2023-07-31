@@ -1,8 +1,16 @@
-package com.practicegdx.game;
+package com.textadventure.game.StarfishGame;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
+import com.textadventure.game.Background;
+import com.textadventure.game.BaseActor;
+import com.textadventure.game.BaseGame;
+import com.textadventure.game.BaseScreen;
+import com.textadventure.game.DialogBox;
+import com.textadventure.game.Scene;
+import com.textadventure.game.SceneActions;
+import com.textadventure.game.SceneSegment;
 
 public class StoryScreen extends BaseScreen {
 
@@ -18,7 +26,7 @@ public class StoryScreen extends BaseScreen {
         BaseActor.setWorldBounds(background);
 
         turtle  = new BaseActor(0, 0, mainStage);
-        turtle.loadTexture("assets/turtle-big.png");
+        turtle.loadTexture("assets/Starfishgame/turtle-big.png");
         turtle.setPosition(-turtle.getWidth(), 0);
 
         dialogBox = new DialogBox(0, 0, uiStage);

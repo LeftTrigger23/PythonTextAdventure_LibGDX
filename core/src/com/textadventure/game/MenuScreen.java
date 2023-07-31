@@ -1,4 +1,4 @@
-package com.practicegdx.game;
+package com.textadventure.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
@@ -11,7 +11,7 @@ public class MenuScreen extends BaseScreen {
     @Override
     public void initialize() {
         BaseActor ocean = new BaseActor(0, 0, mainStage);
-        ocean.loadTexture("assets/water.jpg");
+        ocean.loadTexture("assets/StarfishGame/water.jpg");
         ocean.setSize(800, 600);
 
         BaseActor title = new BaseActor(0, 0, mainStage);
@@ -24,7 +24,7 @@ public class MenuScreen extends BaseScreen {
            if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                return false;
 
-           StarfishGame.setActiveScreen(new FirstStage());
+           PythonTextAdventure.setActiveScreen(new FirstStage());
            return false;
         });
 
@@ -46,7 +46,7 @@ public class MenuScreen extends BaseScreen {
             if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                 return false;
 
-            StarfishGame.setActiveScreen(new CreditScreen());
+            PythonTextAdventure.setActiveScreen(new CreditScreen());
             return false;
         });
 
@@ -63,11 +63,11 @@ public class MenuScreen extends BaseScreen {
 
     public boolean keyDown(int keyCode) {
         if(Gdx.input.isKeyPressed(Keys.ENTER) || Gdx.input.isKeyPressed(Keys.S))
-            StarfishGame.setActiveScreen(new FirstStage());
+            PythonTextAdventure.setActiveScreen(new FirstStage());
         if(Gdx.input.isKeyPressed(Keys.ESCAPE) || Gdx.input.isKeyPressed(Keys.Q))
             Gdx.app.exit();
         if(Gdx.input.isKeyPressed(Keys.C))
-            StarfishGame.setActiveScreen(new CreditScreen());
+            PythonTextAdventure.setActiveScreen(new CreditScreen());
         return false;
     }
 
