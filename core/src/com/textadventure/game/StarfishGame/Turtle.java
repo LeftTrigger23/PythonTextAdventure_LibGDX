@@ -10,8 +10,8 @@ public class Turtle extends BaseActor {
     public Turtle(float x, float y, Stage s) {
 
         super(x, y, s);
-        String[] filenames = {"assets/StarfishGame/turtle-1.png", "assets/StarfishGame/turtle-2.png", "assets/StarfishGame/turtle-3.png",
-                "assets/StarfishGame/turtle-4.png", "assets/StarfishGame/turtle-5.png", "assets/StarfishGame/turtle-6.png"};
+        String[] filenames = {"StarfishGame/turtle-1.png", "StarfishGame/turtle-2.png", "StarfishGame/turtle-3.png",
+                "StarfishGame/turtle-4.png", "StarfishGame/turtle-5.png", "StarfishGame/turtle-6.png"};
 
 
         loadAnimationFromFiles(filenames, 0.1f, true);

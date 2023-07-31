@@ -12,7 +12,7 @@ public class Sign extends BaseActor {
 
     public Sign(float x, float y, Stage s) {
         super(x, y, s);
-        loadTexture("assets/StarfishGame/sign.png");
+        loadTexture("StarfishGame/sign.png");
         text = " ";
         viewing = false;
     }

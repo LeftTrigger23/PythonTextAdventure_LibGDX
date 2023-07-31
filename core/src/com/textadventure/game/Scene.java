@@ -10,7 +10,7 @@ public class Scene extends Actor {
 
     public Scene() {
         super();
-        segmentList = new ArrayList<SceneSegment>();
+        segmentList = new ArrayList<>();
         index = -1;
     }
 

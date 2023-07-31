@@ -27,6 +27,7 @@ public abstract class BaseScreen implements Screen, InputProcessor {
     public abstract void update(float dt);
 
     public void render(float dt) {
+
         uiStage.act(dt);
         mainStage.act(dt);
 

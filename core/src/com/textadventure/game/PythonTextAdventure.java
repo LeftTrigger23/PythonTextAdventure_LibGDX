@@ -6,4 +6,16 @@ public class PythonTextAdventure extends BaseGame {
         setActiveScreen(new MenuScreen());
     }
 
+    public void dispose() {
+        super.dispose();
+    }
+
+    public void render() {
+        super.render();
+    }
+
+    public void resize(int width, int height) {
+        super.resize(width, height);
+    }
+
 }

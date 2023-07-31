@@ -26,7 +26,7 @@ public class StoryScreen extends BaseScreen {
         BaseActor.setWorldBounds(background);
 
         turtle  = new BaseActor(0, 0, mainStage);
-        turtle.loadTexture("assets/Starfishgame/turtle-big.png");
+        turtle.loadTexture("Starfishgame/turtle-big.png");
         turtle.setPosition(-turtle.getWidth(), 0);
 
         dialogBox = new DialogBox(0, 0, uiStage);
@@ -38,7 +38,7 @@ public class StoryScreen extends BaseScreen {
         uiTable.add(dialogBox).expandX().expandY().bottom();
 
         continueKey = new BaseActor(0, 0, uiStage);
-        continueKey.loadTexture("assets/key-C.png");
+        continueKey.loadTexture("key-C.png");
         continueKey.setSize(32, 32);
         continueKey.setVisible(false);
 

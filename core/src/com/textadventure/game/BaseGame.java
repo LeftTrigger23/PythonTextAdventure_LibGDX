@@ -35,7 +35,7 @@ public abstract class BaseGame extends Game {
         InputMultiplexer im = new InputMultiplexer();
         Gdx.input.setInputProcessor(im);
 
-        FreeTypeFontGenerator fontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("assets/OpenSans.ttf"));
+        FreeTypeFontGenerator fontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("OpenSans.ttf"));
 
         FreeTypeFontParameter fontParameters = new FreeTypeFontParameter();
         fontParameters.size = 48;
@@ -50,7 +50,7 @@ public abstract class BaseGame extends Game {
         labelStyle = new Label.LabelStyle();
         labelStyle.font = customFont;
 
-        FreeTypeFontGenerator fontGenerator1 = new FreeTypeFontGenerator(Gdx.files.internal("assets/ChrustyRock.ttf"));
+        FreeTypeFontGenerator fontGenerator1 = new FreeTypeFontGenerator(Gdx.files.internal("ChrustyRock.ttf"));
 
         FreeTypeFontParameter fontParameters1 = new FreeTypeFontParameter();
         fontParameters1.size = 48;
@@ -64,7 +64,7 @@ public abstract class BaseGame extends Game {
         labelStyle1.font = customFont1;
 
         textButtonStyle = new TextButton.TextButtonStyle();
-        Texture buttonTex = new Texture(Gdx.files.internal("assets/button.png"));
+        Texture buttonTex = new Texture(Gdx.files.internal("button.png"));
         NinePatch buttonPatch = new NinePatch(buttonTex, 24, 24, 24, 24);
         textButtonStyle.up = new NinePatchDrawable(buttonPatch);
         textButtonStyle.font = customFont;

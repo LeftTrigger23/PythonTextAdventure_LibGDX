@@ -25,7 +25,7 @@ public class FirstStage extends BaseScreen {
         BaseActor.setWorldBounds(background);
 
         continueKey = new BaseActor(0, 0, uiStage);
-        continueKey.loadTexture("assets/key-C.png");
+        continueKey.loadTexture("key-C.png");
         continueKey.setSize(32, 32);
         continueKey.setVisible(false);
 

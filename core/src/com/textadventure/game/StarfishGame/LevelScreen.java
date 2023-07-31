@@ -61,7 +61,7 @@ public class LevelScreen extends BaseScreen {
         starfishLabel.setColor(Color.CYAN);
 
         Button.ButtonStyle buttonStyle = new Button.ButtonStyle();
-        Texture buttonTex = new Texture(Gdx.files.internal("assets/StarfishGame/undo.png"));
+        Texture buttonTex = new Texture(Gdx.files.internal("StarfishGame/undo.png"));
         TextureRegion buttonRegion = new TextureRegion(buttonTex);
         buttonStyle.up = new TextureRegionDrawable(buttonRegion);
 
@@ -108,7 +108,7 @@ public class LevelScreen extends BaseScreen {
         if(BaseActor.count(mainStage, "Starfish") == 0 && !win) {
             win = true;
             BaseActor youWinMessage = new BaseActor(0, 0, mainStage);
-            youWinMessage.loadTexture("assets/StarfishGame/you-win.png");
+            youWinMessage.loadTexture("StarfishGame/you-win.png");
             youWinMessage.centerAtPosition(400, 300);
             youWinMessage.setOpacity(0);
             youWinMessage.addAction(Actions.delay(1));
