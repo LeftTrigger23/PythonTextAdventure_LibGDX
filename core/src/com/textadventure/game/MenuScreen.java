@@ -15,7 +15,7 @@ public class MenuScreen extends BaseScreen {
         ocean.setSize(800, 600);
 
         BaseActor title = new BaseActor(0, 0, mainStage);
-        title.loadTexture("assets/starfish-collector.png");
+        title.loadTexture("assets/StarfishGame/starfish-collector.png");
 
         TextButton startButton = new TextButton("Start", BaseGame.textButtonStyle);
 
