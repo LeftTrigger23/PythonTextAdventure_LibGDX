@@ -22,6 +22,8 @@ public abstract class BaseGame extends Game {
     public static Label.LabelStyle labelStyle1;
     public static TextButton.TextButtonStyle textButtonStyle;
 
+    public static TextButton.TextButtonStyle textButtonStyle1;
+
     public BaseGame() {
         game = this;
     }
@@ -35,7 +37,7 @@ public abstract class BaseGame extends Game {
         InputMultiplexer im = new InputMultiplexer();
         Gdx.input.setInputProcessor(im);
 
-        FreeTypeFontGenerator fontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("OpenSans.ttf"));
+        FreeTypeFontGenerator fontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/OpenSans.ttf"));
 
         FreeTypeFontParameter fontParameters = new FreeTypeFontParameter();
         fontParameters.size = 48;
@@ -50,10 +52,10 @@ public abstract class BaseGame extends Game {
         labelStyle = new Label.LabelStyle();
         labelStyle.font = customFont;
 
-        FreeTypeFontGenerator fontGenerator1 = new FreeTypeFontGenerator(Gdx.files.internal("ChrustyRock.ttf"));
+        FreeTypeFontGenerator fontGenerator1 = new FreeTypeFontGenerator(Gdx.files.internal("fonts/ChrustyRock.ttf"));
 
         FreeTypeFontParameter fontParameters1 = new FreeTypeFontParameter();
-        fontParameters1.size = 48;
+        fontParameters1.size = 50;
         fontParameters1.color = Color.WHITE;
         fontParameters1.borderStraight = true;
         fontParameters1.minFilter = TextureFilter.Linear;
@@ -64,11 +66,18 @@ public abstract class BaseGame extends Game {
         labelStyle1.font = customFont1;
 
         textButtonStyle = new TextButton.TextButtonStyle();
-        Texture buttonTex = new Texture(Gdx.files.internal("button.png"));
-        NinePatch buttonPatch = new NinePatch(buttonTex, 24, 24, 24, 24);
+        Texture buttonTex = new Texture(Gdx.files.internal("buttons/tan.png"));
+        NinePatch buttonPatch = new NinePatch(buttonTex, 15, 15, 15, 15);
         textButtonStyle.up = new NinePatchDrawable(buttonPatch);
-        textButtonStyle.font = customFont;
+        textButtonStyle.font = customFont1;
         textButtonStyle.fontColor = Color.GRAY;
+
+        textButtonStyle1 = new TextButton.TextButtonStyle();
+        Texture buttonTex1 = new Texture(Gdx.files.internal("buttons/green.png"));
+        NinePatch buttonPatch1 = new NinePatch(buttonTex1, 15, 15, 15, 15);
+        textButtonStyle1.up = new NinePatchDrawable(buttonPatch1);
+        textButtonStyle1.font = customFont1;
+        textButtonStyle1.fontColor = Color.GRAY;
 
     }
 }

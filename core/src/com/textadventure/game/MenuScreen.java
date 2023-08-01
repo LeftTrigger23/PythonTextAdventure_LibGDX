@@ -10,12 +10,13 @@ public class MenuScreen extends BaseScreen {
 
     @Override
     public void initialize() {
-        BaseActor ocean = new BaseActor(0, 0, mainStage);
-        ocean.loadTexture("StarfishGame/water.jpg");
-        ocean.setSize(800, 600);
+        BaseActor background = new BaseActor(0, 0, mainStage);
+        background.loadTexture("background_images/title_background.png");
+        background.setSize(800, 600);
 
         BaseActor title = new BaseActor(0, 0, mainStage);
-        title.loadTexture("StarfishGame/starfish-collector.png");
+        title.loadTexture("titles/game_title.png");
+        title.setSize(700, 174);
 
         TextButton startButton = new TextButton("Start", BaseGame.textButtonStyle);
 

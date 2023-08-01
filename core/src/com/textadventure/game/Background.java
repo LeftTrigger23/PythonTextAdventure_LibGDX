@@ -12,7 +12,7 @@ public class Background extends BaseActor {
         super(x, y, s);
 
         oceanBackground = loadTexture("StarfishGame/oceanside.png");
-        firstStageBackground = loadTexture("FirstStage.png");
+        firstStageBackground = loadTexture("background_images/FirstStage.png");
 
         setSize(800, 600);
     }

@@ -25,7 +25,7 @@ public class FirstStage extends BaseScreen {
         BaseActor.setWorldBounds(background);
 
         continueKey = new BaseActor(0, 0, uiStage);
-        continueKey.loadTexture("key-C.png");
+        continueKey.loadTexture("buttons/key-C.png");
         continueKey.setSize(32, 32);
         continueKey.setVisible(false);
 
@@ -43,7 +43,7 @@ public class FirstStage extends BaseScreen {
 
         buttonTable = new Table();
         buttonTable.setVisible(false);
-        buttonTable.setScale(0.5f);
+        buttonTable.setScale(0.25f);
 
         uiTable.add().expandY();
         uiTable.row();
@@ -79,7 +79,7 @@ public class FirstStage extends BaseScreen {
         scene.addSegment(new SceneSegment(buttonTable, Actions.show()));
 
         // options for players
-        TextButton option1 = new TextButton("Line Syntax", BaseGame.textButtonStyle);
+        TextButton option1 = new TextButton("Line Syntax", BaseGame.textButtonStyle1);
         option1.addListener(
                 (Event e) ->
                 {
