@@ -17,7 +17,7 @@ public class CreditScreen extends BaseScreen {
         background = new BaseActor(0,0, mainStage);
         background.loadTexture("background_images/sky2.jpg");
         background.setSize(800, 600);
-        BaseActor.setWorldBounds(background);
+        //BaseActor.setWorldBounds(background);
 
         credit_title = new BaseActor(0,0, mainStage);
         credit_title.loadTexture("titles/credit_title.png");

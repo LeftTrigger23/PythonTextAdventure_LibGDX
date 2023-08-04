@@ -11,7 +11,7 @@ public class MenuScreen extends BaseScreen {
     @Override
     public void initialize() {
         BaseActor background = new BaseActor(0, 0, mainStage);
-        background.loadTexture("background_images/title_background.png");
+        background.loadTexture("background_images/background.png");
         background.setSize(800, 600);
 
         BaseActor title = new BaseActor(0, 0, mainStage);
