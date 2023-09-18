@@ -7,13 +7,22 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.utils.viewport.ExtendViewport;
+
 
 public abstract class BaseScreen implements Screen, InputProcessor {
     protected Stage mainStage;
     protected Stage uiStage;
     protected Table uiTable;
+    protected Stage backStage;
+    protected ExtendViewport backViewport;
+
 
     public BaseScreen() {
+        backViewport = new ExtendViewport(Gdx.graphics.getHeight() / 2f, Gdx.graphics.getWidth() / 2f);
+        backStage = new Stage();
+        backStage.setViewport(backViewport);
+
         mainStage = new Stage();
         uiStage = new Stage();
         uiTable = new Table();
@@ -28,6 +37,8 @@ public abstract class BaseScreen implements Screen, InputProcessor {
 
     public void render(float dt) {
 
+        backStage.act();
+
         uiStage.act(dt);
         mainStage.act(dt);
 
@@ -36,13 +47,16 @@ public abstract class BaseScreen implements Screen, InputProcessor {
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
+        backStage.draw();
+
         mainStage.draw();
         uiStage.draw();
     }
 
     // methods required by Screen interface
+    @Override
     public void resize(int width, int height){
-
+        backViewport.update(width, height, true);
     }
 
     public void pause() {
@@ -54,7 +68,8 @@ public abstract class BaseScreen implements Screen, InputProcessor {
     }
 
     public void dispose() {
-
+        mainStage.dispose();
+        uiStage.dispose();
     }
 
     public void show() {

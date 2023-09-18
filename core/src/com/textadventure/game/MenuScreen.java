@@ -10,13 +10,16 @@ public class MenuScreen extends BaseScreen {
 
     @Override
     public void initialize() {
-        BaseActor background = new BaseActor(0, 0, mainStage);
+        BaseActor background = new BaseActor(0, 0, backStage);
         background.loadTexture("background_images/background.png");
+        backStage.addActor(background);
         background.setSize(800, 600);
 
-        BaseActor title = new BaseActor(0, 0, mainStage);
+        BaseActor title = new BaseActor(0, 0, backStage);
         title.loadTexture("titles/game_title.png");
-        title.setSize(700, 174);
+        //title.setSize(Gdx.graphics.getWidth() / 3, Gdx.graphics.getHeight() / 3);
+        title.centerAtPosition(400, 300);
+        background.addActor(title);
 
         TextButton startButton = new TextButton("Start", BaseGame.textButtonStyle);
 

@@ -16,13 +16,10 @@ import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 
 
 public abstract class BaseGame extends Game {
-
     private static BaseGame game;
     public static Label.LabelStyle labelStyle;
     public static Label.LabelStyle labelStyle1;
     public static TextButton.TextButtonStyle textButtonStyle;
-
-    public static TextButton.TextButtonStyle textButtonStyle1;
 
     public BaseGame() {
         game = this;
@@ -55,7 +52,7 @@ public abstract class BaseGame extends Game {
         FreeTypeFontGenerator fontGenerator1 = new FreeTypeFontGenerator(Gdx.files.internal("fonts/ChrustyRock.ttf"));
 
         FreeTypeFontParameter fontParameters1 = new FreeTypeFontParameter();
-        fontParameters1.size = 50;
+        fontParameters1.size = 48;
         fontParameters1.color = Color.WHITE;
         fontParameters1.borderStraight = true;
         fontParameters1.minFilter = TextureFilter.Linear;
@@ -71,13 +68,6 @@ public abstract class BaseGame extends Game {
         textButtonStyle.up = new NinePatchDrawable(buttonPatch);
         textButtonStyle.font = customFont1;
         textButtonStyle.fontColor = Color.GRAY;
-
-        textButtonStyle1 = new TextButton.TextButtonStyle();
-        Texture buttonTex1 = new Texture(Gdx.files.internal("buttons/green.png"));
-        NinePatch buttonPatch1 = new NinePatch(buttonTex1, 15, 15, 15, 15);
-        textButtonStyle1.up = new NinePatchDrawable(buttonPatch1);
-        textButtonStyle1.font = customFont1;
-        textButtonStyle1.fontColor = Color.GRAY;
 
     }
 }

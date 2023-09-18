@@ -14,15 +14,17 @@ public class FirstStage extends BaseScreen {
     Scene scene;
     BaseActor continueKey;
     //BaseActor theEnd;
-    Background background;
+    BaseActor background;
     DialogBox dialogBox;
 
     Table buttonTable;
     @Override
     public void initialize() {
 
-        background = new Background(0, 0, mainStage);
-        BaseActor.setWorldBounds(background);
+        background = new BaseActor(0, 0, backStage);
+        background.loadTexture("background_images/FirstStage.png");
+        backStage.addActor(background);
+        background.setPosition(800, 600);
 
         continueKey = new BaseActor(0, 0, uiStage);
         continueKey.loadTexture("buttons/key-C.png");
@@ -43,7 +45,7 @@ public class FirstStage extends BaseScreen {
 
         buttonTable = new Table();
         buttonTable.setVisible(false);
-        buttonTable.setScale(0.25f);
+        buttonTable.setScale(0.5f);
 
         uiTable.add().expandY();
         uiTable.row();
@@ -66,7 +68,6 @@ public class FirstStage extends BaseScreen {
 
     public void intro() {
         scene.clearSegment();
-        background.setAnimation(background.firstStageBackground);
         dialogBox.setText("");
 
         scene.addSegment(new SceneSegment(background, Actions.fadeIn(1)));
@@ -79,17 +80,18 @@ public class FirstStage extends BaseScreen {
         scene.addSegment(new SceneSegment(buttonTable, Actions.show()));
 
         // options for players
-        TextButton option1 = new TextButton("Line Syntax", BaseGame.textButtonStyle1);
+        TextButton option1 = new TextButton("Line Syntax", BaseGame.textButtonStyle);
         option1.addListener(
                 (Event e) ->
                 {
-                    if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
+                    if( !(e instanceof InputEvent) ||
+                            !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                         return false;
                     scene.addSegment(new SceneSegment(buttonTable, Actions.hide()));
                     addText("Great choice!");
                     scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
                     scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
-                    scene.addSegment(new SceneSegment(background, Actions.run( () -> { })));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> goToMenu())));
                     return false;
                 }
         );
@@ -98,13 +100,14 @@ public class FirstStage extends BaseScreen {
         option2.addListener(
                 (Event e) ->
                 {
-                    if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
+                    if( !(e instanceof InputEvent) ||
+                            !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                         return false;
                     scene.addSegment(new SceneSegment(buttonTable, Actions.hide()));
                     addText("Great choice!");
                     scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
                     scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
-                    scene.addSegment(new SceneSegment(background, Actions.run( () -> { })));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> goToMenu())));
                     return false;
                 }
         );
@@ -113,13 +116,14 @@ public class FirstStage extends BaseScreen {
         option3.addListener(
                 (Event e) ->
                 {
-                    if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
+                    if( !(e instanceof InputEvent) ||
+                            !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                         return false;
                     scene.addSegment(new SceneSegment(buttonTable, Actions.hide()));
                     addText("Great choice!");
                     scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
                     scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
-                    scene.addSegment(new SceneSegment(background, Actions.run( () -> { })));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> goToMenu())));
                     return false;
                 }
         );
@@ -128,27 +132,33 @@ public class FirstStage extends BaseScreen {
         option4.addListener(
                 (Event e) ->
                 {
-                    if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
+                    if( !(e instanceof InputEvent) ||
+                            !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                         return false;
                     scene.addSegment(new SceneSegment(buttonTable, Actions.hide()));
                     addText("Great choice!");
                     scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
                     scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
-                    scene.addSegment(new SceneSegment(background, Actions.run( () -> { })));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> goToMenu())));
                     return false;
                 }
         );
 
         buttonTable.clearChildren();
-        buttonTable.add(option1);
+        buttonTable.add(option1).colspan(3);
         buttonTable.row();
         buttonTable.add(option2);
-        buttonTable.row();
-        buttonTable.add(option3);
+        //buttonTable.row();
+        buttonTable.add(option3).colspan(2);
         buttonTable.row();
         buttonTable.add(option4);
 
         scene.start();
+        
+    }
+
+    public void goToMenu(){
+        PythonTextAdventure.setActiveScreen(new MenuScreen());
     }
 
     @Override
@@ -158,7 +168,7 @@ public class FirstStage extends BaseScreen {
     }
 
     public boolean keyDown(int keyCode) {
-        if(keyCode == Input.Keys.C && continueKey.isVisible())
+        if(keyCode == Input.Keys.C)
             scene.loadNextSegment();
         return false;
     }
