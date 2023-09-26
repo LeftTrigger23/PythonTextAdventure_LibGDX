@@ -51,7 +51,6 @@ project(":desktop") {
         api "com.badlogicgames.gdx:gdx-backend-lwjgl:$gdxVersion"
         api "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
         api "com.badlogicgames.gdx:gdx-freetype-platform:$gdxVersion:natives-desktop"
-        implementation 'org.jetbrains.pty4j:pty4j:0.12.13'
         
     }
 }
@@ -85,6 +84,5 @@ project(":core") {
         api "com.badlogicgames.gdx:gdx:$gdxVersion"
         api "com.badlogicgames.gdx:gdx-freetype:$gdxVersion"
         api "com.kotcrab.vis:vis-ui:$visuiVersion"
-        implementation 'org.jetbrains.pty4j:pty4j:0.12.13'
     }
 }

@@ -21,9 +21,9 @@ public class FirstStage extends BaseScreen {
     @Override
     public void initialize() {
 
-        background = new BaseActor(0, 0, backStage);
+        background = new BaseActor(0, 0, mainStage);
         background.loadTexture("background_images/FirstStage.png");
-        backStage.addActor(background);
+        mainStage.addActor(background);
         background.setPosition(800, 600);
 
         continueKey = new BaseActor(0, 0, uiStage);

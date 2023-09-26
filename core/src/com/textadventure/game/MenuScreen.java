@@ -10,12 +10,12 @@ public class MenuScreen extends BaseScreen {
 
     @Override
     public void initialize() {
-        BaseActor background = new BaseActor(0, 0, backStage);
+        BaseActor background = new BaseActor(0, 0, mainStage);
         background.loadTexture("background_images/background.png");
-        backStage.addActor(background);
+        mainStage.addActor(background);
         background.setSize(800, 600);
 
-        BaseActor title = new BaseActor(0, 0, backStage);
+        BaseActor title = new BaseActor(0, 0, mainStage);
         title.loadTexture("titles/game_title.png");
         //title.setSize(Gdx.graphics.getWidth() / 3, Gdx.graphics.getHeight() / 3);
         title.centerAtPosition(400, 300);
@@ -28,7 +28,7 @@ public class MenuScreen extends BaseScreen {
            if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                return false;
 
-           PythonTextAdventure.setActiveScreen(new FirstStage());
+           PythonTextAdventure.setActiveScreen(new ComputerPrologue());
            return false;
         });
 
@@ -67,7 +67,7 @@ public class MenuScreen extends BaseScreen {
 
     public boolean keyDown(int keyCode) {
         if(Gdx.input.isKeyPressed(Keys.ENTER) || Gdx.input.isKeyPressed(Keys.S))
-            PythonTextAdventure.setActiveScreen(new FirstStage());
+            PythonTextAdventure.setActiveScreen(new ComputerPrologue());
         if(Gdx.input.isKeyPressed(Keys.ESCAPE) || Gdx.input.isKeyPressed(Keys.Q))
             Gdx.app.exit();
         if(Gdx.input.isKeyPressed(Keys.C))

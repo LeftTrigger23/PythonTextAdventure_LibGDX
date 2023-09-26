@@ -3,26 +3,49 @@ package com.textadventure.game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.ui.TextField;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 
-public class ComputerPrologue extends BaseScreen implements Input.TextInputListener {
+public class ComputerPrologue extends BaseScreen {
 
     Scene scene;
     BaseActor continueKey;
     DialogBox dialogBox;
     Background background;
     TextField playerName;
+    TextButton button;
 
     public void initialize() {
         background = new Background(0, 0, mainStage);
         background.setOpacity(0);
         BaseActor.setWorldBounds(background);
 
+        // skin for text field
         Skin skin = new Skin(Gdx.files.internal("skin/uiskin.json"));
 
+        // get the player's name
         playerName = new TextField("", skin);
+        playerName.setPosition(250, 300);
+        playerName.setSize(300, 40);
+
+        // button to confirm player's name
+        button = new TextButton("Confirm player name", skin);
+        button.setPosition(250, 250);
+        button.setSize(300, 60);
+        button.addListener(new ClickListener() {
+            @Override
+            public void touchUp(InputEvent e, float x, float y, int point, int btn) {
+                buttonLoginClicked();
+            }
+        });
+
+
+
 
         dialogBox = new DialogBox(0, 0, uiStage);
         dialogBox.setDialogSize(600, 200);
@@ -43,9 +66,14 @@ public class ComputerPrologue extends BaseScreen implements Input.TextInputListe
 
         scene = new Scene();
         mainStage.addActor(scene);
-        Gdx.input.setInputProcessor(mainStage);
+        uiStage.addActor(playerName);
+        uiStage.addActor(button);
 
         cPrologue();
+    }
+
+    private void buttonLoginClicked() {
+        System.out.println(playerName.getText());
     }
 
     public void cPrologue() {
@@ -66,7 +94,11 @@ public class ComputerPrologue extends BaseScreen implements Input.TextInputListe
         scene.addSegment(new SceneSegment(background, SceneActions.pause()));
         scene.addSegment(new SceneSegment(continueKey, Actions.hide()));
 
-        scene.addSegment(new SceneSegment(dialogBox, SceneActions.setText("Hello" + playerName)));
+        scene.addSegment(new SceneSegment(playerName, Actions.show()));
+        scene.addSegment(new SceneSegment(button, Actions.show()));
+        scene.addSegment(new SceneSegment(dialogBox, SceneActions.setText("Hello " + playerName.getText())));
+        scene.addSegment(new SceneSegment(playerName, Actions.hide()));
+        scene.addSegment(new SceneSegment(button, Actions.hide()));
 
         scene.addSegment(new SceneSegment(continueKey, Actions.show()));
         scene.addSegment(new SceneSegment(background, SceneActions.pause()));
@@ -75,7 +107,17 @@ public class ComputerPrologue extends BaseScreen implements Input.TextInputListe
         scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
         scene.addSegment(new SceneSegment(background, Actions.fadeOut(1)));
 
+        scene.addSegment(new SceneSegment(background, Actions.run(() -> BaseGame.setActiveScreen(new FirstStage()) )));
+
         scene.start();
+    }
+
+    public void render() {
+        Gdx.gl.glClearColor(0, 0, 0, 0);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        uiStage.act();
+        uiStage.draw();
     }
 
     public void update(float dt) {
@@ -84,7 +126,7 @@ public class ComputerPrologue extends BaseScreen implements Input.TextInputListe
 
     public boolean keyDown(int keyCode) {
 
-        if(keyCode == Input.Keys.C && continueKey.isVisible())
+        if(keyCode == Input.Keys.C)
             scene.loadNextSegment();
 
         return false;
@@ -98,15 +140,5 @@ public class ComputerPrologue extends BaseScreen implements Input.TextInputListe
     @Override
     public boolean scrolled(float amountX, float amountY) {
         return false;
-    }
-
-    @Override
-    public void input(String text) {
-
-    }
-
-    @Override
-    public void canceled() {
-
     }
 }
