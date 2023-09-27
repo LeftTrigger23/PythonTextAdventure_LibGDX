@@ -24,7 +24,7 @@ public class FirstStage extends BaseScreen {
         background = new BaseActor(0, 0, mainStage);
         background.loadTexture("background_images/FirstStage.png");
         mainStage.addActor(background);
-        background.setPosition(800, 600);
+        background.setSize(800, 600);
 
         continueKey = new BaseActor(0, 0, uiStage);
         continueKey.loadTexture("buttons/key-C.png");

@@ -1,9 +1,10 @@
 package com.textadventure.game;
 
 public class PythonTextAdventure extends BaseGame {
+    private static BaseGame game;
     public void create() {
         super.create();
-        setActiveScreen(new MenuScreen());
+        setActiveScreen(new LoginScreen());
     }
 
     public void dispose() {

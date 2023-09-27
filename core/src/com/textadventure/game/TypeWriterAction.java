@@ -1,6 +1,6 @@
 package com.textadventure.game;
 
-public class TypeWriterAction extends  SetTextAction {
+public class TypeWriterAction extends SetTextAction {
     private float elapsedTime;
     private float charactersPerSecond;
 
