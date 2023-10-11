@@ -1,9 +1,10 @@
-package com.textadventure.game;
+package com.textadventure.game.SceneActions;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.scenes.scene2d.Action;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.utils.Align;
+import com.textadventure.game.BaseClasses.BaseActor;
 
 public class SceneActions extends Actions {
 

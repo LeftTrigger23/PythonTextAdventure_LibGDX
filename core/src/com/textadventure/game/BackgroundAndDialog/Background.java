@@ -1,7 +1,8 @@
-package com.textadventure.game;
+package com.textadventure.game.BackgroundAndDialog;
 
 import com.badlogic.gdx.graphics.g2d.Animation;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.textadventure.game.BaseClasses.BaseActor;
 
 public class Background extends BaseActor {
 

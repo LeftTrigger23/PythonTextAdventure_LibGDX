@@ -1,6 +1,7 @@
-package com.textadventure.game;
+package com.textadventure.game.SceneActions;
 
 import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.textadventure.game.SceneActions.SceneSegment;
 
 import java.util.ArrayList;
 

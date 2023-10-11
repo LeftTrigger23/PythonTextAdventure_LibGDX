@@ -1,10 +1,13 @@
 package com.textadventure.game;
 
+import com.textadventure.game.BaseClasses.BaseGame;
+import com.textadventure.game.InitialScenes.LoginScreen;
+import com.textadventure.game.InitialScenes.MenuScreen;
+
 public class PythonTextAdventure extends BaseGame {
-    private static BaseGame game;
     public void create() {
         super.create();
-        setActiveScreen(new LoginScreen());
+        BaseGame.setActiveScreen(new MenuScreen());
     }
 
     public void dispose() {

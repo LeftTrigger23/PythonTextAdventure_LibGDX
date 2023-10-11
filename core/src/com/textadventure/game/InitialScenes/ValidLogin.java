@@ -1,7 +1,5 @@
-package com.textadventure.game;
+package com.textadventure.game.InitialScenes;
 
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
@@ -15,15 +13,19 @@ import com.kotcrab.vis.ui.widget.VisValidatableTextField;
 import com.kotcrab.vis.ui.widget.VisWindow;
 
 public class ValidLogin extends VisWindow {
+
+
     public ValidLogin() {
         super("Login");
+
 
         TableUtils.setSpacingDefaults(this);
         defaults().padRight(1);
         defaults().padLeft(1);
         columnDefaults(0).left();
 
-        VisTextButton confirmButton = new VisTextButton("Confirm");
+        VisTextButton signInButton = new VisTextButton("Sign-in");
+        VisTextButton registerButton = new VisTextButton("Register");
         VisValidatableTextField user = new VisValidatableTextField();
 
         VisLabel errLabel = new VisLabel();
@@ -31,26 +33,40 @@ public class ValidLogin extends VisWindow {
 
         VisTable visTable = new VisTable(true);
         visTable.add(errLabel).expand().fill();
-        visTable.add(confirmButton);
+        visTable.add(signInButton);
+        visTable.add(registerButton);
+
         add(new VisLabel("Player Name: "));
         add(user).expand().fill();
         row();
-        add(visTable).fill().expand().colspan(1).padBottom(3);
-        SimpleFormValidator simpleFormValidator = new SimpleFormValidator(confirmButton, errLabel,"smooth");
+        add(visTable).fill().expand().colspan(3).padBottom(3);
+
+
+        SimpleFormValidator simpleFormValidator = new SimpleFormValidator(signInButton, errLabel,"smooth");
         simpleFormValidator.notEmpty(user, "Player Name cannot be empty");
 
-        confirmButton.addListener(new ChangeListener() {
+        SimpleFormValidator simpleFormValidator1 = new SimpleFormValidator(registerButton, errLabel, "smooth");
+        simpleFormValidator1.notEmpty(user, "");
+
+        signInButton.addListener(new ChangeListener() {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 Dialogs.showOKDialog(getStage(), "", "Success!");
-                if(Gdx.input.isKeyPressed(Input.Keys.M))
-                    PythonTextAdventure.setActiveScreen(new MenuScreen());
+            }
+
+        });
+
+        registerButton.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                Dialogs.showOKDialog(getStage(), "", "You have registered successfully!");
             }
         });
 
+
         pack();
         setSize(getWidth() + 60, getHeight());
-        setPosition(548, 85);
+        setPosition(-250, -30);
 
     }
 }

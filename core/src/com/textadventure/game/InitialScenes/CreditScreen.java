@@ -1,9 +1,13 @@
-package com.textadventure.game;
+package com.textadventure.game.InitialScenes;
 
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.scenes.scene2d.Event;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.textadventure.game.BaseClasses.BaseActor;
+import com.textadventure.game.BaseClasses.BaseGame;
+import com.textadventure.game.BaseClasses.BaseScreen;
+import com.textadventure.game.PythonTextAdventure;
 
 public class CreditScreen extends BaseScreen {
 

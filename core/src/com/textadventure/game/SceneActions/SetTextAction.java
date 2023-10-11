@@ -1,6 +1,8 @@
-package com.textadventure.game;
+package com.textadventure.game.SceneActions;
 
 import com.badlogic.gdx.scenes.scene2d.Action;
+import com.textadventure.game.BackgroundAndDialog.DialogBox;
+
 
 public class SetTextAction extends Action {
 

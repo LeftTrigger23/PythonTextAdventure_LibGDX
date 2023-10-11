@@ -1,4 +1,4 @@
-package com.textadventure.game;
+package com.textadventure.game.PreReqScenes;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -8,8 +8,19 @@ import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.kotcrab.vis.ui.VisUI;
+import com.kotcrab.vis.ui.widget.VisTextButton;
+import com.textadventure.game.BackgroundAndDialog.DialogBox;
+import com.textadventure.game.BaseClasses.BaseActor;
+import com.textadventure.game.BaseClasses.BaseGame;
+import com.textadventure.game.BaseClasses.BaseScreen;
+import com.textadventure.game.InitialScenes.MenuScreen;
+import com.textadventure.game.PythonTextAdventure;
+import com.textadventure.game.SceneActions.Scene;
+import com.textadventure.game.SceneActions.SceneActions;
+import com.textadventure.game.SceneActions.SceneSegment;
 
-public class FirstStage extends BaseScreen {
+public class preReq extends BaseScreen {
 
     Scene scene;
     BaseActor continueKey;
@@ -22,7 +33,7 @@ public class FirstStage extends BaseScreen {
     public void initialize() {
 
         background = new BaseActor(0, 0, mainStage);
-        background.loadTexture("background_images/FirstStage.png");
+        background.loadTexture("background_images/preReq.png");
         mainStage.addActor(background);
         background.setSize(800, 600);
 
@@ -45,7 +56,7 @@ public class FirstStage extends BaseScreen {
 
         buttonTable = new Table();
         buttonTable.setVisible(false);
-        buttonTable.setScale(0.5f);
+        //buttonTable.setScale(0.5f);
 
         uiTable.add().expandY();
         uiTable.row();
@@ -81,17 +92,20 @@ public class FirstStage extends BaseScreen {
 
         // options for players
         TextButton option1 = new TextButton("Line Syntax", BaseGame.textButtonStyle);
+
         option1.addListener(
                 (Event e) ->
                 {
                     if( !(e instanceof InputEvent) ||
                             !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                         return false;
+
                     scene.addSegment(new SceneSegment(buttonTable, Actions.hide()));
                     addText("Great choice!");
                     scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
                     scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
-                    scene.addSegment(new SceneSegment(background, Actions.run( () -> goToMenu())));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> PythonTextAdventure.setActiveScreen(new MenuScreen()))));
+
                     return false;
                 }
         );
@@ -107,7 +121,8 @@ public class FirstStage extends BaseScreen {
                     addText("Great choice!");
                     scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
                     scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
-                    scene.addSegment(new SceneSegment(background, Actions.run( () -> goToMenu())));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> PythonTextAdventure.setActiveScreen(new MenuScreen()))));
+
                     return false;
                 }
         );
@@ -123,7 +138,8 @@ public class FirstStage extends BaseScreen {
                     addText("Great choice!");
                     scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
                     scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
-                    scene.addSegment(new SceneSegment(background, Actions.run( () -> goToMenu())));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> PythonTextAdventure.setActiveScreen(new MenuScreen()))));
+
                     return false;
                 }
         );
@@ -139,32 +155,28 @@ public class FirstStage extends BaseScreen {
                     addText("Great choice!");
                     scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
                     scene.addSegment( new SceneSegment(background, Actions.fadeOut(1)));
-                    scene.addSegment(new SceneSegment(background, Actions.run( () -> goToMenu())));
+                    scene.addSegment(new SceneSegment(background, Actions.run( () -> PythonTextAdventure.setActiveScreen(new MenuScreen()))));
+
                     return false;
                 }
         );
 
         buttonTable.clearChildren();
-        buttonTable.add(option1).colspan(3);
+        buttonTable.add(option1);
         buttonTable.row();
         buttonTable.add(option2);
-        //buttonTable.row();
-        buttonTable.add(option3).colspan(2);
-        buttonTable.row();
-        buttonTable.add(option4);
+//        buttonTable.row();
+//        buttonTable.add(option3);
+//        buttonTable.row();
+//        buttonTable.add(option4);
 
         scene.start();
         
     }
 
-    public void goToMenu(){
-        PythonTextAdventure.setActiveScreen(new MenuScreen());
-    }
-
     @Override
     public void update(float dt) {
-//        if(scene.isSceneFinished())
-//            BaseGame.setActiveScreen(new MenuScreen());
+
     }
 
     public boolean keyDown(int keyCode) {

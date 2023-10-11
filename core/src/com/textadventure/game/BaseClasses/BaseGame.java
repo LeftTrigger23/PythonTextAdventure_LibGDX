@@ -1,4 +1,4 @@
-package com.textadventure.game;
+package com.textadventure.game.BaseClasses;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;

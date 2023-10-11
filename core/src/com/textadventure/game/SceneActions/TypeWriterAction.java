@@ -1,4 +1,6 @@
-package com.textadventure.game;
+package com.textadventure.game.SceneActions;
+
+import com.textadventure.game.BackgroundAndDialog.DialogBox;
 
 public class TypeWriterAction extends SetTextAction {
     private float elapsedTime;
