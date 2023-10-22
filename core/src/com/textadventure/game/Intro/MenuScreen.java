@@ -1,4 +1,4 @@
-package com.textadventure.game.InitialScenes;
+package com.textadventure.game.Intro;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
