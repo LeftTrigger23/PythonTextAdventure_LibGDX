@@ -1,0 +1,105 @@
+@startuml
+
+    class BaseGame {
+        + create()
+        + dispose()
+        + render()
+        + resize(int width, int height)
+    }
+    class PythonTextAdventure {
+        + create()
+        + dispose()
+        + render()
+        + resize(int width, int height)
+    }
+
+PythonTextAdventure --|> BaseGame
+
+
+class BaseScreen {
+    - mainStage: Stage
+    - uiStage: Stage
+    - uiTable: Table
+
+    + BaseScreen()
+    + initialize(): void
+    + update(dt: float): void
+    + create(): void
+    + render(dt: float): void
+    + resize(width: int, height: int): void
+    + pause(): void
+    + resume(): void
+    + dispose(): void
+    + show(): void
+    + hide(): void
+    + keyDown(keycode: int): boolean
+    + keyUp(keycode: int): boolean
+    + keyTyped(c: char): boolean
+    + mouseMoved(screenX: int, screenY: int): boolean
+    + scrolled(amount: int): boolean
+    + touchDown(screenX: int, screenY: int, pointer: int, button: int): boolean
+    + touchDragged(screenX: int, screenY: int, pointer: int): boolean
+    + touchUp(screenX: int, screenY: int, pointer: int, button: int): boolean
+  }
+
+  abstract class BaseGame {
+          - static game: BaseGame
+          - labelStyle: Label.LabelStyle
+          - labelStyle1: Label.LabelStyle
+          - textButtonStyle: TextButton.TextButtonStyle
+          + BaseGame()
+          + setActiveScreen(s: BaseScreen)
+          + create()
+      }
+
+      class BaseActor {
+          - animation: Animation<TextureRegion>
+          - elapsedTime: float
+          - animationPaused: boolean
+          - velocityVec: Vector2
+          - accelerationVec: Vector2
+          - acceleration: float
+          - maxSpeed: float
+          - deceleration: float
+          - boundaryPolygon: Polygon
+          - worldBounds: Rectangle
+          + BaseActor(x: float, y: float, s: Stage)
+          + setAnimation(anim: Animation<TextureRegion>): void
+          + setAnimationPaused(pause: boolean): void
+          + act(dt: float): void
+          + draw(batch: Batch, parentAlpha: float): void
+          + loadAnimationFromFiles(fileNames: String[], frameDuration: float, loop: boolean): Animation<TextureRegion>
+          + loadAnimationFromSheet(fileName: String, rows: int, cols: int, frameDuration: float, loop: boolean): Animation<TextureRegion>
+          + loadTexture(fileName: String): Animation<TextureRegion>
+          + isAnimationFinished(): boolean
+          + setSpeed(speed: float): void
+          + getSpeed(): float
+          + setMotionAngle(angle: float): void
+          + getMotionAngle(): float
+          + isMoving(): boolean
+          + setAcceleration(acc: float): void
+          + accelerateAtAngle(angle: float): void
+          + accelerateForward(): void
+          + setMaxSpeed(ms: float): void
+          + setDeceleration(dec: float): void
+          + applyPhysics(dt: float): void
+          + setBoundaryRectangle(): void
+          + setBoundaryPolygon(numSides: int): void
+          + getBoundaryPolygon(): Polygon
+          + overlaps(other: BaseActor): boolean
+          + centerAtPosition(x: float, y: float): void
+          + centerAtActor(other: BaseActor): void
+          + setOpacity(opacity: float): void
+          + preventOverlap(other: BaseActor): Vector2
+          + getList(stage: Stage, className: String): ArrayList<BaseActor>
+          + count(stage: Stage, className: String): int
+          + setWorldBounds(width: float, height: float): void
+          + setWorldBounds(ba: BaseActor): void
+          + getWorldBounds(): Rectangle
+          + boundToWorld(): void
+          + alignCamera(): void
+          + isWithinDistance(distance: float, other: BaseActor): boolean
+        }
+
+
+@enduml

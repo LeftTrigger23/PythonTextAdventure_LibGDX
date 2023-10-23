@@ -1,4 +1,26 @@
 package com.textadventure.game.BasicPython.BasicTopic.SequenceTypes;
 
-public class STMenu {
+import com.textadventure.game.BaseClasses.BaseScreen;
+
+public class STMenu extends BaseScreen {
+    @Override
+    public void initialize() {
+
+    }
+
+    @Override
+    public void update(float dt) {
+
+    }
+
+    @Override
+    public boolean touchCancelled(int screenX, int screenY, int pointer, int button) {
+        return false;
+    }
+
+    @Override
+    public boolean scrolled(float amountX, float amountY) {
+        return false;
+    }
 }
+

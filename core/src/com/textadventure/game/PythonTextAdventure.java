@@ -1,8 +1,7 @@
 package com.textadventure.game;
 
 import com.textadventure.game.BaseClasses.BaseGame;
-import com.textadventure.game.InitialScenes.LoginScreen;
-import com.textadventure.game.InitialScenes.MenuScreen;
+import com.textadventure.game.Intro.MenuScreen;
 
 public class PythonTextAdventure extends BaseGame {
     public void create() {

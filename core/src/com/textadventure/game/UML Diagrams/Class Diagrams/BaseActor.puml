@@ -1,0 +1,51 @@
+@startuml
+  class BaseActor {
+    - animation: Animation<TextureRegion>
+    - elapsedTime: float
+    - animationPaused: boolean
+    - velocityVec: Vector2
+    - accelerationVec: Vector2
+    - acceleration: float
+    - maxSpeed: float
+    - deceleration: float
+    - boundaryPolygon: Polygon
+    - worldBounds: Rectangle
+    + BaseActor(x: float, y: float, s: Stage)
+    + setAnimation(anim: Animation<TextureRegion>): void
+    + setAnimationPaused(pause: boolean): void
+    + act(dt: float): void
+    + draw(batch: Batch, parentAlpha: float): void
+    + loadAnimationFromFiles(fileNames: String[], frameDuration: float, loop: boolean): Animation<TextureRegion>
+    + loadAnimationFromSheet(fileName: String, rows: int, cols: int, frameDuration: float, loop: boolean): Animation<TextureRegion>
+    + loadTexture(fileName: String): Animation<TextureRegion>
+    + isAnimationFinished(): boolean
+    + setSpeed(speed: float): void
+    + getSpeed(): float
+    + setMotionAngle(angle: float): void
+    + getMotionAngle(): float
+    + isMoving(): boolean
+    + setAcceleration(acc: float): void
+    + accelerateAtAngle(angle: float): void
+    + accelerateForward(): void
+    + setMaxSpeed(ms: float): void
+    + setDeceleration(dec: float): void
+    + applyPhysics(dt: float): void
+    + setBoundaryRectangle(): void
+    + setBoundaryPolygon(numSides: int): void
+    + getBoundaryPolygon(): Polygon
+    + overlaps(other: BaseActor): boolean
+    + centerAtPosition(x: float, y: float): void
+    + centerAtActor(other: BaseActor): void
+    + setOpacity(opacity: float): void
+    + preventOverlap(other: BaseActor): Vector2
+    + getList(stage: Stage, className: String): ArrayList<BaseActor>
+    + count(stage: Stage, className: String): int
+    + setWorldBounds(width: float, height: float): void
+    + setWorldBounds(ba: BaseActor): void
+    + getWorldBounds(): Rectangle
+    + boundToWorld(): void
+    + alignCamera(): void
+    + isWithinDistance(distance: float, other: BaseActor): boolean
+  }
+
+@enduml
