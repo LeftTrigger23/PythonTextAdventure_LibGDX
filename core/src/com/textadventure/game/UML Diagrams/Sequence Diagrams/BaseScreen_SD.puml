@@ -1,0 +1,125 @@
+@startuml
+!define CLASS BaseScreen
+!define STAGE Stage
+!define TABLE Table
+!define INPUT_PROCESSOR InputProcessor
+
+actor User
+
+User -> CLASS: create()
+activate CLASS
+CLASS --> STAGE: new Stage()
+activate STAGE
+CLASS --> STAGE: new Stage()
+activate STAGE
+CLASS --> TABLE: new Table()
+activate TABLE
+TABLE -> TABLE: setFillParent(true)
+TABLE --> CLASS
+CLASS --> STAGE: addActor(uiTable)
+deactivate TABLE
+STAGE --> STAGE: act(dt)
+STAGE --> STAGE: act(dt)
+deactivate STAGE
+deactivate STAGE
+CLASS --> CLASS: update(dt)
+CLASS -> Gdx: gl.glClearColor(0, 0, 0, 1)
+activate Gdx
+Gdx --> Gdx: gl.glClear(GL20.GL_COLOR_BUFFER_BIT)
+deactivate Gdx
+CLASS --> STAGE: draw()
+activate STAGE
+STAGE --> STAGE: draw()
+deactivate STAGE
+CLASS --> STAGE: draw()
+activate STAGE
+STAGE --> STAGE: draw()
+deactivate STAGE
+deactivate CLASS
+
+User -> CLASS: initialize()
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: resize(width, height)
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: pause()
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: resume()
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: dispose()
+activate CLASS
+CLASS -> STAGE: dispose()
+activate STAGE
+STAGE --> STAGE: dispose()
+deactivate STAGE
+CLASS --> STAGE: dispose()
+activate STAGE
+STAGE --> STAGE: dispose()
+deactivate STAGE
+deactivate CLASS
+
+User -> CLASS: show()
+activate CLASS
+User -> Gdx: input.getInputProcessor()
+activate Gdx
+Gdx -> InputMultiplexer: addProcessor(this)
+activate InputMultiplexer
+InputMultiplexer --> CLASS
+InputMultiplexer --> STAGE
+InputMultiplexer --> STAGE
+deactivate InputMultiplexer
+deactivate Gdx
+deactivate CLASS
+
+User -> CLASS: hide()
+activate CLASS
+User -> Gdx: input.getInputProcessor()
+activate Gdx
+Gdx -> InputMultiplexer: removeProcessor(this)
+activate InputMultiplexer
+InputMultiplexer --> CLASS
+InputMultiplexer --> STAGE
+InputMultiplexer --> STAGE
+deactivate InputMultiplexer
+deactivate Gdx
+deactivate CLASS
+
+User -> CLASS: keyDown(keycode)
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: keyUp(keycode)
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: keyTyped(c)
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: mouseMoved(screenX, screenY)
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: scrolled(amount)
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: touchDown(screenX, screenY, pointer, button)
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: touchDragged(screenX, screenY, pointer)
+activate CLASS
+deactivate CLASS
+
+User -> CLASS: touchUp(screenX, screenY, pointer, button)
+activate CLASS
+deactivate CLASS
+@enduml

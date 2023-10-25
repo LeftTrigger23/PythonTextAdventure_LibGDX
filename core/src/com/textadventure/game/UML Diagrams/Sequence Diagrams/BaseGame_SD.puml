@@ -1,0 +1,58 @@
+@startuml
+!define CLASS BaseGame
+
+actor User
+
+User -> BaseGame: create()
+
+BaseGame --> Gdx: Gdx.input.setInputProcessor(im)
+
+User -> BaseGame: setActiveScreen(BaseScreen s)
+
+activate BaseGame
+BaseGame --> BaseScreen: game.setScreen(s)
+
+User -> BaseGame: Constructor call
+
+activate BaseGame
+BaseGame --> BaseGame: game = this
+
+User -> BaseGame: Initialization
+
+BaseGame --> FreeTypeFontGenerator: fontGenerator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/OpenSans.ttf"))
+FreeTypeFontGenerator --> FreeTypeFontParameter: fontParameters = new FreeTypeFontParameter()
+FreeTypeFontParameter --> FreeTypeFontParameter: size = 48
+FreeTypeFontParameter --> FreeTypeFontParameter: color = Color.WHITE
+FreeTypeFontParameter --> FreeTypeFontParameter: borderWidth = 2
+FreeTypeFontParameter --> FreeTypeFontParameter: borderColor = Color.BLACK
+FreeTypeFontParameter --> FreeTypeFontParameter: borderStraight = true
+FreeTypeFontParameter --> FreeTypeFontParameter: minFilter = TextureFilter.Linear
+FreeTypeFontParameter --> FreeTypeFontParameter: magFilter = TextureFilter.Linear
+
+FreeTypeFontGenerator --> BitmapFont: customFont = fontGenerator.generateFont(fontParameters)
+
+BaseGame --> Label.LabelStyle: labelStyle = new Label.LabelStyle()
+Label.LabelStyle --> Label.LabelStyle: font = customFont
+
+BaseGame --> FreeTypeFontGenerator: fontGenerator1 = new FreeTypeFontGenerator(Gdx.files.internal("fonts/ChrustyRock.ttf"))
+FreeTypeFontGenerator --> FreeTypeFontParameter: fontParameters1 = new FreeTypeFontParameter()
+FreeTypeFontParameter --> FreeTypeFontParameter: size = 48
+FreeTypeFontParameter --> FreeTypeFontParameter: color = Color.WHITE
+FreeTypeFontParameter --> FreeTypeFontParameter: borderStraight = true
+FreeTypeFontParameter --> FreeTypeFontParameter: minFilter = TextureFilter.Linear
+FreeTypeFontParameter --> FreeTypeFontParameter: magFilter = TextureFilter.Linear
+
+FreeTypeFontGenerator --> BitmapFont: customFont1 = fontGenerator1.generateFont(fontParameters1)
+
+BaseGame --> Label.LabelStyle: labelStyle1 = new Label.LabelStyle()
+Label.LabelStyle --> Label.LabelStyle: font = customFont1
+
+BaseGame --> TextButton.TextButtonStyle: textButtonStyle = new TextButton.TextButtonStyle()
+TextButton.TextButtonStyle --> Texture: buttonTex = new Texture(Gdx.files.internal("buttons/tan.png"))
+Texture --> NinePatch: buttonPatch = new NinePatch(buttonTex, 15, 15, 15, 15)
+NinePatch --> TextButton.TextButtonStyle: up = new NinePatchDrawable(buttonPatch)
+TextButton.TextButtonStyle --> BitmapFont: font = customFont1
+TextButton.TextButtonStyle --> Color: fontColor = Color.GRAY
+
+deactivate BaseGame
+@enduml

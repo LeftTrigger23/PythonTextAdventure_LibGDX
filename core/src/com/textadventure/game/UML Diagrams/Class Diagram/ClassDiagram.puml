@@ -1,0 +1,462 @@
+@startuml
+
+    class BaseGame {
+        + create()
+        + dispose()
+        + render()
+        + resize(int width, int height)
+    }
+    class PythonTextAdventure {
+        + create()
+        + dispose()
+        + render()
+        + resize(int width, int height)
+    }
+
+PythonTextAdventure --|> BaseGame
+
+
+class BaseScreen {
+    - mainStage: Stage
+    - uiStage: Stage
+    - uiTable: Table
+
+    + BaseScreen()
+    + initialize(): void
+    + update(dt: float): void
+    + create(): void
+    + render(dt: float): void
+    + resize(width: int, height: int): void
+    + pause(): void
+    + resume(): void
+    + dispose(): void
+    + show(): void
+    + hide(): void
+    + keyDown(keycode: int): boolean
+    + keyUp(keycode: int): boolean
+    + keyTyped(c: char): boolean
+    + mouseMoved(screenX: int, screenY: int): boolean
+    + scrolled(amount: int): boolean
+    + touchDown(screenX: int, screenY: int, pointer: int, button: int): boolean
+    + touchDragged(screenX: int, screenY: int, pointer: int): boolean
+    + touchUp(screenX: int, screenY: int, pointer: int, button: int): boolean
+  }
+
+  abstract class BaseGame {
+          - static game: BaseGame
+          - labelStyle: Label.LabelStyle
+          - labelStyle1: Label.LabelStyle
+          - textButtonStyle: TextButton.TextButtonStyle
+          + BaseGame()
+          + setActiveScreen(s: BaseScreen)
+          + create()
+      }
+
+      class BaseActor {
+          - animation: Animation<TextureRegion>
+          - elapsedTime: float
+          - animationPaused: boolean
+          - velocityVec: Vector2
+          - accelerationVec: Vector2
+          - acceleration: float
+          - maxSpeed: float
+          - deceleration: float
+          - boundaryPolygon: Polygon
+          - worldBounds: Rectangle
+          + BaseActor(x: float, y: float, s: Stage)
+          + setAnimation(anim: Animation<TextureRegion>): void
+          + setAnimationPaused(pause: boolean): void
+          + act(dt: float): void
+          + draw(batch: Batch, parentAlpha: float): void
+          + loadAnimationFromFiles(fileNames: String[], frameDuration: float, loop: boolean): Animation<TextureRegion>
+          + loadAnimationFromSheet(fileName: String, rows: int, cols: int, frameDuration: float, loop: boolean): Animation<TextureRegion>
+          + loadTexture(fileName: String): Animation<TextureRegion>
+          + isAnimationFinished(): boolean
+          + setSpeed(speed: float): void
+          + getSpeed(): float
+          + setMotionAngle(angle: float): void
+          + getMotionAngle(): float
+          + isMoving(): boolean
+          + setAcceleration(acc: float): void
+          + accelerateAtAngle(angle: float): void
+          + accelerateForward(): void
+          + setMaxSpeed(ms: float): void
+          + setDeceleration(dec: float): void
+          + applyPhysics(dt: float): void
+          + setBoundaryRectangle(): void
+          + setBoundaryPolygon(numSides: int): void
+          + getBoundaryPolygon(): Polygon
+          + overlaps(other: BaseActor): boolean
+          + centerAtPosition(x: float, y: float): void
+          + centerAtActor(other: BaseActor): void
+          + setOpacity(opacity: float): void
+          + preventOverlap(other: BaseActor): Vector2
+          + getList(stage: Stage, className: String): ArrayList<BaseActor>
+          + count(stage: Stage, className: String): int
+          + setWorldBounds(width: float, height: float): void
+          + setWorldBounds(ba: BaseActor): void
+          + getWorldBounds(): Rectangle
+          + boundToWorld(): void
+          + alignCamera(): void
+          + isWithinDistance(distance: float, other: BaseActor): boolean
+        }
+
+        class Scene {
+          - segmentList: ArrayList<SceneSegment>
+          - index: int
+          + Scene()
+          + addSegment(segment: SceneSegment): void
+          + clearSegment(): void
+          + start(): void
+          + act(dt: float): void
+          + isSegmentFinished(): boolean
+          + isLastSegment(): boolean
+          + loadNextSegment(): void
+          + isSceneFinished(): boolean
+        }
+
+        class SceneActions {
+            +setText(String s): Action
+            +typeWriter(String s): Action
+            +setAnimation(Animation a): Action
+            +pause(): Action
+            +moveToScreenLeft(float duration): Action
+            +moveToScreenRight(float duration): Action
+            +moveToScreenCenter(float duration): Action
+            +moveToOutsideLeft(float duration): Action
+            +moveToOutsideRight(float duration): Action
+        }
+
+        class SceneSegment {
+          - actor: Actor
+          - action: Action
+
+          + SceneSegment(a1: Actor, a2: Action)
+          + start(): void
+          + isFinished(): boolean
+          + finish(): void
+        }
+
+        SceneSegment --> Actor
+        SceneSegment --> Action
+
+        class SetAnimationAction {
+            - animationToDisplay: Animation
+            + SetAnimationAction(a: Animation)
+            + act(dt: float): boolean
+        }
+
+        Action <|-- SetAnimationAction
+        SetAnimationAction --|> Animation
+        SetAnimationAction --> BaseActor
+
+        class SetTextAction {
+          - textToDisplay: String
+          + SetTextAction(t: String)
+          + act(dt: float): boolean
+        }
+
+        SetTextAction --|> Action
+
+        class TypeWriterAction {
+            - elapsedTime: float
+            - charactersPerSecond: float
+
+            + TypeWriterAction(t: String)
+            + act(dt: float): boolean
+        }
+        TypeWriterAction --|> SetTextAction
+
+        class ComputerPrologue {
+          - scene: Scene
+          - continueKey: BaseActor
+          - dialogBox: DialogBox
+          - background: Background
+
+          + initialize()
+          + cPrologue()
+          + render()
+          + update(dt: float)
+          + keyDown(keyCode: int): boolean
+          + touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          + scrolled(amountX: float, amountY: float): boolean
+        }
+
+        class CreditScreen {
+          - background: BaseActor
+          - credit_title: BaseActor
+          - personLabel1: BaseActor
+          - personLabel2: BaseActor
+
+          + initialize(): void
+          + credits(): void
+          + update(dt: float): void
+          + keyDown(keyCode: int): boolean
+          + touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          + scrolled(amountX: float, amountY: float): boolean
+        }
+
+        class LoginScreen {
+          - validLogin: ValidLogin
+          - stage: Stage
+          - screenViewport: ScreenViewport
+          - img: Texture
+          - batch: SpriteBatch
+
+          + LoginScreen()
+          + initialize()
+          + create()
+          + update(dt: float)
+          + show()
+          + render(delta: float)
+          + resize(width: int, height: int)
+          + pause()
+          + resume()
+          + hide()
+          + dispose()
+          + touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          + scrolled(amountX: float, amountY: float): boolean
+        }
+        class ValidLogin {
+          - errLabel: VisLabel
+          - text: String
+          - color: Color
+          - button: VisTextButton
+          - errorMessageLabel: VisLabel
+          - style: String
+
+          + ValidLogin()
+          + VisTextButton(text: String)
+          + VisTable(true: boolean)
+          + add(actor: Actor): void
+          + SimpleFormValidator(button: VisTextButton, errorMessageLabel: VisLabel, style: String)
+          + notEmpty(textField: VisValidatableTextField, message: String): void
+          + changed(event: ChangeEvent, actor: Actor): void
+        }
+
+        ValidLogin --> VisWindow
+        ValidLogin --> TableUtils
+        ValidLogin --> VisTextButton
+        ValidLogin --> VisValidatableTextField
+        ValidLogin --> VisLabel
+        ValidLogin --> VisTable
+        ValidLogin --> SimpleFormValidator
+        ValidLogin --> ChangeListener
+        ValidLogin --> Actor
+        ValidLogin --> Color
+        ValidLogin --> Dialogs
+
+        class MenuScreen {
+          +initialize()
+          +update(float dt)
+          +keyDown(int keyCode): boolean
+          +touchCancelled(int screenX, int screenY, int pointer, int button): boolean
+          +scrolled(float amountX, float amountY): boolean
+        }
+
+        MenuScreen --|> BaseScreen
+
+        class Background {
+            +binaryBackground: Animation
+            +Background(x: float, y: float, s: Stage)
+        }
+
+        class DialogBox {
+            - dialogLabel: Label
+            - padding: float = 16
+
+            + DialogBox(x: float, y: float, s: Stage)
+            + setDialogSize(width: float, height: float)
+            + setText(text: String)
+            + setFontScale(scale: float)
+            + setFontColor(color: Color)
+            + setBackgroundColor(color: Color)
+            + alignTopLeft()
+            + alignCenter()
+        }
+
+        class PreReqMenu {
+          - Scene scene
+          - BaseActor continueKey
+          - BaseActor background
+          - DialogBox dialogBox
+          - Table buttonTable
+
+          + initialize()
+          + addText(s: String)
+          + intro()
+          + update(dt: float)
+          + keyDown(keyCode: int): boolean
+          + touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          + scrolled(amountX: float, amountY: float): boolean
+        }
+
+         'The following classes have not been implemented
+
+
+        class HistoryOfCompAndProg {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        HistoryOfCompAndProg --|> BaseScreen
+
+        class DataTypes {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        DataTypes --|> BaseScreen
+
+        class StartingPython {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        StartingPython --|> BaseScreen
+
+        class BTSMenu {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        BTSMemu --|> BaseScreen
+
+        class Dictionaries {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Dictionaries --|> BaseScreen
+
+        class Files {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Files --|> BaseScreen
+
+        class OtherDataTypes {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        OtherDataTypes --|> BaseScreen
+
+        class Immutable {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Immutable --|> BaseScreen
+
+        class Mutable {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Mutable --|> BaseScreen
+
+        class Strings {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Strings --|> BaseScreen
+
+        class AdvancedPythonMenu {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        AdvancedPythonMenu --|> BaseScreen
+
+        class Classes {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Classes --|> BaseScreen
+
+        class CommonModules {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        CommonModules --|> BaseScreen
+
+        class ErrorHandling {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        ErrorHandling --|> BaseScreen
+
+        class Functions {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Functions --|> BaseScreen
+
+        class PythonDebugger {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        PythonDebugger --|> BaseScreen
+
+        class Statements {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Statements --|> BaseScreen
+
+        class FinalScene {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        FinalScene --|> BaseScreen
+
+
+
+
+@enduml

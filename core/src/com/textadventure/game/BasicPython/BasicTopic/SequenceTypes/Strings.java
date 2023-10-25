@@ -2,7 +2,7 @@ package com.textadventure.game.BasicPython.BasicTopic.SequenceTypes;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class STMenu extends BaseScreen {
+public class Strings extends BaseScreen {
     @Override
     public void initialize() {
 
