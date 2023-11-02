@@ -1,8 +1,8 @@
-package com.textadventure.game.AdvancedPython;
+package com.textadventure.game.BasicPython.BasicTopic;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class PythonDebugger extends BaseScreen {
+public class FilesScreen extends BaseScreen {
     @Override
     public void initialize() {
 
@@ -23,3 +23,4 @@ public class PythonDebugger extends BaseScreen {
         return false;
     }
 }
+

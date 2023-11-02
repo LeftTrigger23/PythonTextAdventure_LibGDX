@@ -1,8 +1,8 @@
-package com.textadventure.game.BasicPython.PreReq;
+package com.textadventure.game.BasicPython.BasicTopic;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class StartingPython extends BaseScreen {
+public class BTSMenuScreen extends BaseScreen {
     @Override
     public void initialize() {
 

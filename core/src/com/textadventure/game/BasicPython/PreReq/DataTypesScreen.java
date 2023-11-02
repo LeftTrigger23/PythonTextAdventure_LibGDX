@@ -1,8 +1,8 @@
-package com.textadventure.game.AdvancedPython;
+package com.textadventure.game.BasicPython.PreReq;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class Classes extends BaseScreen {
+public class DataTypesScreen extends BaseScreen {
     @Override
     public void initialize() {
 

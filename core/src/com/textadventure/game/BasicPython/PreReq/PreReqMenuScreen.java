@@ -18,7 +18,7 @@ import com.textadventure.game.SceneActions.Scene;
 import com.textadventure.game.SceneActions.SceneActions;
 import com.textadventure.game.SceneActions.SceneSegment;
 
-public class PreReqMenu extends BaseScreen {
+public class PreReqMenuScreen extends BaseScreen {
 
     Scene scene;
     BaseActor continueKey;

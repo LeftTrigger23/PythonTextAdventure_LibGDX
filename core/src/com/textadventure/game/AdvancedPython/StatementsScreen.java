@@ -1,8 +1,8 @@
-package com.textadventure.game.BasicPython.BasicTopic;
+package com.textadventure.game.AdvancedPython;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class BTSMenu extends BaseScreen {
+public class StatementsScreen extends BaseScreen {
     @Override
     public void initialize() {
 

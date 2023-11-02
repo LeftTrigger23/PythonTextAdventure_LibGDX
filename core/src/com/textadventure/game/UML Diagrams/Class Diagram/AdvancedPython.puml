@@ -1,0 +1,92 @@
+@startuml
+
+class BaseScreen {
+    - mainStage: Stage
+    - uiStage: Stage
+    - uiTable: Table
+
+    + BaseScreen()
+    + initialize(): void
+    + update(dt: float): void
+    + create(): void
+    + render(dt: float): void
+    + resize(width: int, height: int): void
+    + pause(): void
+    + resume(): void
+    + dispose(): void
+    + show(): void
+    + hide(): void
+    + keyDown(keycode: int): boolean
+    + keyUp(keycode: int): boolean
+    + keyTyped(c: char): boolean
+    + mouseMoved(screenX: int, screenY: int): boolean
+    + scrolled(amount: int): boolean
+    + touchDown(screenX: int, screenY: int, pointer: int, button: int): boolean
+    + touchDragged(screenX: int, screenY: int, pointer: int): boolean
+    + touchUp(screenX: int, screenY: int, pointer: int, button: int): boolean
+  }
+
+class AdvancedPythonMenu {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        AdvancedPythonMenu --|> BaseScreen
+
+        class Classes {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Classes --|> BaseScreen
+
+        class CommonModules {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        CommonModules --|> BaseScreen
+
+        class ErrorHandling {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        ErrorHandling --|> BaseScreen
+
+        class Functions {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Functions --|> BaseScreen
+
+        class PythonDebugger {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        PythonDebugger --|> BaseScreen
+
+        class Statements {
+          +initialize()
+          +update(dt: float)
+          +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+          +scrolled(amountX: float, amountY: float): boolean
+        }
+
+        Statements --|> BaseScreen
+
+@enduml

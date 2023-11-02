@@ -1,8 +1,8 @@
-package com.textadventure.game.BasicPython.BasicTopic.SequenceTypes;
+package com.textadventure.game.Intro;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class Mutable extends BaseScreen {
+public class HistoryOfCompAndProgScreen extends BaseScreen {
     @Override
     public void initialize() {
 

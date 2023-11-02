@@ -1,8 +1,8 @@
-package com.textadventure.game.BasicPython.BasicTopic;
+package com.textadventure.game.BasicPython.PreReq;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class Dictionaries extends BaseScreen {
+public class StartingPythonScreen extends BaseScreen {
     @Override
     public void initialize() {
 

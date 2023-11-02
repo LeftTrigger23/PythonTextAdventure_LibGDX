@@ -1,8 +1,8 @@
-package com.textadventure.game.BasicPython.BasicTopic;
+package com.textadventure.game.AdvancedPython;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class Files extends BaseScreen {
+public class FunctionsScreen extends BaseScreen {
     @Override
     public void initialize() {
 

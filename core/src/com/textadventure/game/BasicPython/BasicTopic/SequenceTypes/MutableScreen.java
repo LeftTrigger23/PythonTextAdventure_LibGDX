@@ -1,8 +1,8 @@
-package com.textadventure.game.AdvancedPython;
+package com.textadventure.game.BasicPython.BasicTopic.SequenceTypes;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class AdvancedPythonMenu extends BaseScreen {
+public class MutableScreen extends BaseScreen {
     @Override
     public void initialize() {
 
@@ -23,3 +23,4 @@ public class AdvancedPythonMenu extends BaseScreen {
         return false;
     }
 }
+

@@ -1,8 +1,8 @@
-package com.textadventure.game;
+package com.textadventure.game.AdvancedPython;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class FinalScene extends BaseScreen {
+public class CommonModulesScreen extends BaseScreen {
     @Override
     public void initialize() {
 

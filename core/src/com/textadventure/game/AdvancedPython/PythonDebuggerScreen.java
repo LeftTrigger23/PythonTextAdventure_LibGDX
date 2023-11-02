@@ -2,7 +2,7 @@ package com.textadventure.game.AdvancedPython;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class ErrorHandling extends BaseScreen {
+public class PythonDebuggerScreen extends BaseScreen {
     @Override
     public void initialize() {
 

@@ -2,7 +2,7 @@ package com.textadventure.game.AdvancedPython;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class CommonModules extends BaseScreen {
+public class ErrorHandlingScreen extends BaseScreen {
     @Override
     public void initialize() {
 
@@ -23,4 +23,3 @@ public class CommonModules extends BaseScreen {
         return false;
     }
 }
-

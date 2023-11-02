@@ -2,7 +2,7 @@ package com.textadventure.game.AdvancedPython;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class Functions extends BaseScreen {
+public class AdvancedPythonMenuScreen extends BaseScreen {
     @Override
     public void initialize() {
 
@@ -23,4 +23,3 @@ public class Functions extends BaseScreen {
         return false;
     }
 }
-

@@ -1,8 +1,8 @@
-package com.textadventure.game.Intro;
+package com.textadventure.game.BasicPython.BasicTopic;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class HistoryOfCompAndProg extends BaseScreen {
+public class OtherDataTypesScreen extends BaseScreen {
     @Override
     public void initialize() {
 

@@ -1,8 +1,8 @@
-package com.textadventure.game.BasicPython.BasicTopic.SequenceTypes;
+package com.textadventure.game;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class Immutable extends BaseScreen {
+public class FinalSceneScreen extends BaseScreen {
     @Override
     public void initialize() {
 

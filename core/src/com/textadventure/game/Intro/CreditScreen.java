@@ -58,7 +58,7 @@ public class CreditScreen extends BaseScreen {
             if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                 return false;
 
-            PythonTextAdventure.setActiveScreen(new ComputerPrologue());
+            PythonTextAdventure.setActiveScreen(new ComputerPrologueScreen());
             return false;
         });
 
@@ -84,7 +84,7 @@ public class CreditScreen extends BaseScreen {
         if(keyCode == Input.Keys.M)
             PythonTextAdventure.setActiveScreen(new MenuScreen());
         if(keyCode == Input.Keys.G)
-            PythonTextAdventure.setActiveScreen(new ComputerPrologue());
+            PythonTextAdventure.setActiveScreen(new ComputerPrologueScreen());
         return false;
     }
 

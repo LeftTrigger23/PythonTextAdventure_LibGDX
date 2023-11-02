@@ -1,8 +1,8 @@
-package com.textadventure.game.AdvancedPython;
+package com.textadventure.game.BasicPython.BasicTopic;
 
 import com.textadventure.game.BaseClasses.BaseScreen;
 
-public class Statements extends BaseScreen {
+public class DictionariesScreen extends BaseScreen {
     @Override
     public void initialize() {
 

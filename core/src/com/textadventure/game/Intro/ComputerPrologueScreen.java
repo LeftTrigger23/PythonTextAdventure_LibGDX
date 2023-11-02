@@ -14,7 +14,7 @@ import com.textadventure.game.SceneActions.Scene;
 import com.textadventure.game.SceneActions.SceneActions;
 import com.textadventure.game.SceneActions.SceneSegment;
 
-public class ComputerPrologue extends BaseScreen {
+public class ComputerPrologueScreen extends BaseScreen {
 
     Scene scene;
     BaseActor continueKey;

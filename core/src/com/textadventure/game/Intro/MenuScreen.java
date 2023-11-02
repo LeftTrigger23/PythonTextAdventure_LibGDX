@@ -32,7 +32,7 @@ public class MenuScreen extends BaseScreen {
            if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
                return false;
 
-           PythonTextAdventure.setActiveScreen(new ComputerPrologue());
+           PythonTextAdventure.setActiveScreen(new ComputerPrologueScreen());
            return false;
         });
 
@@ -71,7 +71,7 @@ public class MenuScreen extends BaseScreen {
 
     public boolean keyDown(int keyCode) {
         if(Gdx.input.isKeyPressed(Keys.ENTER) || Gdx.input.isKeyPressed(Keys.S))
-            PythonTextAdventure.setActiveScreen(new ComputerPrologue());
+            PythonTextAdventure.setActiveScreen(new ComputerPrologueScreen());
         if(Gdx.input.isKeyPressed(Keys.ESCAPE) || Gdx.input.isKeyPressed(Keys.Q))
             Gdx.app.exit();
         if(Gdx.input.isKeyPressed(Keys.C))
