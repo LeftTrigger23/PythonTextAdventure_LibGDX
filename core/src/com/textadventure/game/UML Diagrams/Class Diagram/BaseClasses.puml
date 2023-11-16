@@ -126,4 +126,27 @@ BaseScreen -|> InputProcessor
 
         BaseActor --|> Actor
 
+        class Background {
+                    +binaryBackground: Animation
+                    +Background(x: float, y: float, s: Stage)
+                }
+
+                Background --|> BaseActor
+
+                class DialogBox {
+                    - dialogLabel: Label
+                    - padding: float
+
+                    + DialogBox(x: float, y: float, s: Stage)
+                    + setDialogSize(width: float, height: float)
+                    + setText(text: String)
+                    + setFontScale(scale: float)
+                    + setFontColor(color: Color)
+                    + setBackgroundColor(color: Color)
+                    + alignTopLeft()
+                    + alignCenter()
+                }
+
+                DialogBox --|> BaseActor
+
 @enduml

@@ -1,5 +1,6 @@
 package com.textadventure.game.Intro;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
@@ -11,12 +12,22 @@ import com.kotcrab.vis.ui.widget.VisTable;
 import com.kotcrab.vis.ui.widget.VisTextButton;
 import com.kotcrab.vis.ui.widget.VisValidatableTextField;
 import com.kotcrab.vis.ui.widget.VisWindow;
+import com.textadventure.game.DataSaver;
+import com.textadventure.game.GameData;
+import com.textadventure.game.PythonTextAdventure;
 
 public class ValidLogin extends VisWindow {
 
 
-    public ValidLogin() {
+    GameData gameData;
+    VisValidatableTextField user;
+
+    private LoginCallback loginCallback;
+
+    public ValidLogin(GameData gameData) {
         super("Login");
+
+        this.gameData = gameData;
 
 
         TableUtils.setSpacingDefaults(this);
@@ -26,7 +37,7 @@ public class ValidLogin extends VisWindow {
 
         VisTextButton signInButton = new VisTextButton("Sign-in");
         VisTextButton registerButton = new VisTextButton("Register");
-        VisValidatableTextField user = new VisValidatableTextField();
+        user = new VisValidatableTextField();
 
         VisLabel errLabel = new VisLabel();
         errLabel.setColor(Color.RED);
@@ -52,6 +63,16 @@ public class ValidLogin extends VisWindow {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 Dialogs.showOKDialog(getStage(), "", "Success!");
+                signIn();
+                gameData.setPlayerName(user.getText());
+                gameData.setSceneDone(true);
+
+                PythonTextAdventure.setActiveScreen(new MenuScreen());
+
+                Gdx.app.log("Login","Logged in as: " + gameData.getPlayerName());
+                Gdx.app.log("Login","Scene status: " + gameData.getSceneDone());
+
+                DataSaver.saveGameData(gameData);
             }
 
         });
@@ -60,6 +81,14 @@ public class ValidLogin extends VisWindow {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 Dialogs.showOKDialog(getStage(), "", "You have registered successfully!");
+                gameData.setPlayerName(user.getText());
+                gameData.setSceneDone(true);
+
+                Gdx.app.log("Register","Registered as: " + gameData.getPlayerName());
+                Gdx.app.log("Register","Scene status: " + gameData.getSceneDone());
+
+                DataSaver.saveGameData(gameData);
+
             }
         });
 
@@ -68,5 +97,15 @@ public class ValidLogin extends VisWindow {
         setSize(getWidth() + 60, getHeight());
         setPosition(-250, -30);
 
+    }
+
+    public void setLoginCallback(LoginCallback callback) {
+        this.loginCallback = callback;
+    }
+
+    private void signIn() {
+        if(loginCallback != null) {
+            loginCallback.OnSignIn(user.getText());
+        }
     }
 }

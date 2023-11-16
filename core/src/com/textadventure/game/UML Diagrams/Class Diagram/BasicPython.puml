@@ -44,14 +44,14 @@ class PreReqMenuScreen {
 
         PreReqMenuScreen --|> BaseScreen
 
-class DataTypes {
+class DataTypesScreen {
           +initialize()
           +update(dt: float)
           +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
           +scrolled(amountX: float, amountY: float): boolean
         }
 
-        DataTypes --|> BaseScreen
+        DataTypesScreen --|> BaseScreen
 
         class StartingPythonScreen {
           +initialize()

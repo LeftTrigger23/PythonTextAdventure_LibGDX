@@ -16,7 +16,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 
 
 public abstract class BaseGame extends Game {
-    private static BaseGame game;
+    public static BaseGame game;
     public static Label.LabelStyle labelStyle;
     public static Label.LabelStyle labelStyle1;
     public static TextButton.TextButtonStyle textButtonStyle;

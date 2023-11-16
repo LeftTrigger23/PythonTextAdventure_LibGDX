@@ -26,67 +26,67 @@ class BaseScreen {
     + touchUp(screenX: int, screenY: int, pointer: int, button: int): boolean
   }
 
-class AdvancedPythonMenu {
+class AdvancedPythonMenuScreen {
           +initialize()
           +update(dt: float)
           +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
           +scrolled(amountX: float, amountY: float): boolean
         }
 
-        AdvancedPythonMenu --|> BaseScreen
+        AdvancedPythonMenuScreen --|> BaseScreen
 
-        class Classes {
+        class ClassesScreen {
           +initialize()
           +update(dt: float)
           +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
           +scrolled(amountX: float, amountY: float): boolean
         }
 
-        Classes --|> BaseScreen
+        ClassesScreen --|> BaseScreen
 
-        class CommonModules {
+        class CommonModulesScreen {
           +initialize()
           +update(dt: float)
           +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
           +scrolled(amountX: float, amountY: float): boolean
         }
 
-        CommonModules --|> BaseScreen
+        CommonModulesScreen --|> BaseScreen
 
-        class ErrorHandling {
+        class ErrorHandlingScreen {
           +initialize()
           +update(dt: float)
           +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
           +scrolled(amountX: float, amountY: float): boolean
         }
 
-        ErrorHandling --|> BaseScreen
+        ErrorHandlingScreen --|> BaseScreen
 
-        class Functions {
+        class FunctionsScreen {
           +initialize()
           +update(dt: float)
           +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
           +scrolled(amountX: float, amountY: float): boolean
         }
 
-        Functions --|> BaseScreen
+        FunctionsScreen --|> BaseScreen
 
-        class PythonDebugger {
+        class PythonDebuggerScreen {
           +initialize()
           +update(dt: float)
           +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
           +scrolled(amountX: float, amountY: float): boolean
         }
 
-        PythonDebugger --|> BaseScreen
+        PythonDebuggerScreen --|> BaseScreen
 
-        class Statements {
+        class StatementsScreen {
           +initialize()
           +update(dt: float)
           +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
           +scrolled(amountX: float, amountY: float): boolean
         }
 
-        Statements --|> BaseScreen
+        StatementsScreen --|> BaseScreen
 
 @enduml

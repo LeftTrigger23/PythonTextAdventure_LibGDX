@@ -1,6 +1,7 @@
 package com.textadventure.game.Intro;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -8,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.kotcrab.vis.ui.VisUI;
 import com.textadventure.game.BaseClasses.BaseScreen;
+import com.textadventure.game.GameData;
 
 public class LoginScreen extends BaseScreen {
 
@@ -16,19 +18,26 @@ public class LoginScreen extends BaseScreen {
     private ScreenViewport screenViewport;
     Texture img;
     SpriteBatch batch;
+    GameData gameData;
+
+
 
     public LoginScreen() {
         stage = new Stage();
         screenViewport = new ScreenViewport();
         stage.setViewport(screenViewport);
+        gameData = new GameData();
 
         batch = new SpriteBatch();
         img = new Texture("background_images/login.jpg");
 
         VisUI.load();
-        validLogin = new ValidLogin();
+        validLogin = new ValidLogin(gameData);
         stage.addActor(validLogin);
-        Gdx.input.setInputProcessor(stage);
+
+        InputMultiplexer inputMultiplexer = new InputMultiplexer();
+        inputMultiplexer.addProcessor(stage);
+        Gdx.input.setInputProcessor(inputMultiplexer);
 
     }
 

@@ -1,63 +1,67 @@
 @startuml
-        class Scene {
-              - segmentList: ArrayList<SceneSegment>
-              - index: int
-              + Scene()
-              + addSegment(segment: SceneSegment): void
-              + clearSegment(): void
-              + start(): void
-              + act(dt: float): void
-              + isSegmentFinished(): boolean
-              + isLastSegment(): boolean
-              + loadNextSegment(): void
-              + isSceneFinished(): boolean
-        }
+class Scene {
+                      - segmentList: ArrayList<SceneSegment>
+                      - index: int
+                      + Scene()
+                      + addSegment(segment: SceneSegment): void
+                      + clearSegment(): void
+                      + start(): void
+                      + act(dt: float): void
+                      + isSegmentFinished(): boolean
+                      + isLastSegment(): boolean
+                      + loadNextSegment(): void
+                      + isSceneFinished(): boolean
+                }
 
-        class SceneActions {
-            +setText(String s): Action
-            +typeWriter(String s): Action
-            +setAnimation(Animation a): Action
-            +pause(): Action
-            +moveToScreenLeft(float duration): Action
-            +moveToScreenRight(float duration): Action
-            +moveToScreenCenter(float duration): Action
-            +moveToOutsideLeft(float duration): Action
-            +moveToOutsideRight(float duration): Action
-        }
+                Scene --|> Actor
 
-        class SceneSegment {
-            - actor: Actor
-            - action: Action
+                class SceneActions {
+                    +setText(String s): Action
+                    +typeWriter(String s): Action
+                    +setAnimation(Animation a): Action
+                    +pause(): Action
+                    +moveToScreenLeft(float duration): Action
+                    +moveToScreenRight(float duration): Action
+                    +moveToScreenCenter(float duration): Action
+                    +moveToOutsideLeft(float duration): Action
+                    +moveToOutsideRight(float duration): Action
+                }
 
-            + SceneSegment(a1: Actor, a2: Action)
-            + start(): void
-            + isFinished(): boolean
-            + finish(): void
-        }
+                SceneActions --|> Actions
 
-        class SetAnimationAction {
-            - animationToDisplay: Animation
-            + SetAnimationAction(a: Animation)
-            + act(dt: float): boolean
-        }
+                class SceneSegment {
+                    - actor: Actor
+                    - action: Action
 
-        SetAnimationAction --|> Action
+                    + SceneSegment(a1: Actor, a2: Action)
+                    + start(): void
+                    + isFinished(): boolean
+                    + finish(): void
+                }
 
-        class SetTextAction {
-          - textToDisplay: String
-          + SetTextAction(t: String)
-          + act(dt: float): boolean
-        }
+                class SetAnimationAction {
+                    - animationToDisplay: Animation
+                    + SetAnimationAction(a: Animation)
+                    + act(dt: float): boolean
+                }
 
-        SetTextAction --|> Action
+                SetAnimationAction --|> Action
 
-        class TypeWriterAction {
-            - elapsedTime: float
-            - charactersPerSecond: float
+                class SetTextAction {
+                  - textToDisplay: String
+                  + SetTextAction(t: String)
+                  + act(dt: float): boolean
+                }
 
-            + TypeWriterAction(t: String)
-            + act(dt: float): boolean
-        }
-        TypeWriterAction --|> SetTextAction
+                SetTextAction --|> Action
+
+                class TypeWriterAction {
+                    - elapsedTime: float
+                    - charactersPerSecond: float
+
+                    + TypeWriterAction(t: String)
+                    + act(dt: float): boolean
+                }
+                TypeWriterAction --|> SetTextAction
 
 @enduml

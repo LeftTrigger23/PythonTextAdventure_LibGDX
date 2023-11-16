@@ -1,7 +1,7 @@
 @startuml
 
-'    hide methods
-'    hide attributes
+    hide methods
+    hide attributes
 
     class BaseGame {
         + create()
@@ -144,6 +144,8 @@ BaseScreen -|> InputProcessor
                       + isSceneFinished(): boolean
                 }
 
+                Scene --|> Actor
+
                 class SceneActions {
                     +setText(String s): Action
                     +typeWriter(String s): Action
@@ -155,6 +157,8 @@ BaseScreen -|> InputProcessor
                     +moveToOutsideLeft(float duration): Action
                     +moveToOutsideRight(float duration): Action
                 }
+
+                SceneActions --|> Actions
 
                 class SceneSegment {
                     - actor: Actor
@@ -191,7 +195,7 @@ BaseScreen -|> InputProcessor
                 }
                 TypeWriterAction --|> SetTextAction
 
-        class ComputerPrologue {
+        class ComputerPrologueScreen {
           - scene: Scene
           - continueKey: BaseActor
           - dialogBox: DialogBox
@@ -206,7 +210,7 @@ BaseScreen -|> InputProcessor
           + scrolled(amountX: float, amountY: float): boolean
         }
 
-        ComputerPrologue --|> BaseScreen
+        ComputerPrologueScreen --|> BaseScreen
 
         class CreditScreen {
           - background: BaseActor
@@ -292,6 +296,8 @@ BaseScreen -|> InputProcessor
             +Background(x: float, y: float, s: Stage)
         }
 
+        Background --|> BaseActor
+
         class DialogBox {
             - dialogLabel: Label
             - padding: float
@@ -305,6 +311,8 @@ BaseScreen -|> InputProcessor
             + alignTopLeft()
             + alignCenter()
         }
+
+        DialogBox --|> BaseActor
 
         class PreReqMenuScreen {
           - Scene scene
@@ -336,14 +344,14 @@ BaseScreen -|> InputProcessor
 
         HistoryOfCompAndProgScreen --|> BaseScreen
 
-        class DataTypes {
+        class DataTypesScreen {
           +initialize()
           +update(dt: float)
           +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
           +scrolled(amountX: float, amountY: float): boolean
         }
 
-        DataTypes --|> BaseScreen
+        DataTypesScreen --|> BaseScreen
 
         class StartingPythonScreen {
           +initialize()

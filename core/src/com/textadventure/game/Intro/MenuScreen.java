@@ -2,18 +2,20 @@ package com.textadventure.game.Intro;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
-import com.badlogic.gdx.scenes.scene2d.Event;
+import com.badlogic.gdx.InputMultiplexer;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.textadventure.game.BaseClasses.BaseActor;
 import com.textadventure.game.BaseClasses.BaseGame;
 import com.textadventure.game.BaseClasses.BaseScreen;
 import com.textadventure.game.PythonTextAdventure;
 
 public class MenuScreen extends BaseScreen {
-
     @Override
     public void initialize() {
+
+
         BaseActor background = new BaseActor(0, 0, mainStage);
         background.loadTexture("background_images/background.png");
         mainStage.addActor(background);
@@ -21,41 +23,37 @@ public class MenuScreen extends BaseScreen {
 
         BaseActor title = new BaseActor(0, 0, mainStage);
         title.loadTexture("titles/game_title.png");
-        //title.setSize(Gdx.graphics.getWidth() / 3, Gdx.graphics.getHeight() / 3);
         title.centerAtPosition(400, 300);
         background.addActor(title);
 
         TextButton startButton = new TextButton("Start", BaseGame.textButtonStyle);
 
-        startButton.addListener((Event e) ->
-        {
-           if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
-               return false;
+        startButton.addListener(new ClickListener() {
+           @Override
+           public void clicked(InputEvent event, float x, float y) {
 
-           PythonTextAdventure.setActiveScreen(new ComputerPrologueScreen());
-           return false;
+               PythonTextAdventure.setActiveScreen(new ComputerPrologueScreen());
+           }
         });
 
         TextButton quitButton = new TextButton("Quit", BaseGame.textButtonStyle);
 
-        quitButton.addListener((Event e) ->
-        {
-            if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
-                return false;
+        quitButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                Gdx.app.exit();
+            }
 
-            Gdx.app.exit();
-            return false;
         });
 
         TextButton creditButton = new TextButton("Credits", BaseGame.textButtonStyle);
 
-        creditButton.addListener((Event e) ->
-        {
-            if(!(e instanceof InputEvent) || !((InputEvent)e).getType().equals(InputEvent.Type.touchDown))
-                return false;
+        creditButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
 
-            PythonTextAdventure.setActiveScreen(new CreditScreen());
-            return false;
+                PythonTextAdventure.setActiveScreen(new CreditScreen());
+            }
         });
 
         uiTable.add(title).colspan(3);
@@ -67,6 +65,14 @@ public class MenuScreen extends BaseScreen {
 
     public void update(float dt) {
 
+    }
+
+    @Override
+    public void show() {
+        InputMultiplexer inputMultiplexer = new InputMultiplexer();
+        inputMultiplexer.addProcessor(uiStage);
+        inputMultiplexer.addProcessor(this);
+        Gdx.input.setInputProcessor(inputMultiplexer);
     }
 
     public boolean keyDown(int keyCode) {
