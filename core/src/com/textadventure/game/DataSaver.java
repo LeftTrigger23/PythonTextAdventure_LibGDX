@@ -8,9 +8,11 @@ import com.badlogic.gdx.utils.JsonValue;
 
 public class DataSaver {
     public static void saveGameData(GameData gameData) {
+
         FileHandle fileHandle = Gdx.files.local("savefile/savedata.json");
         String jsonData = "{\"playerName\":\"" + gameData.playerName + "\",\"sceneDone\":" + gameData.sceneDone + "}";
         fileHandle.writeString(jsonData, false);
+
     }
 
     public static void loadGameData(GameData gameData) {

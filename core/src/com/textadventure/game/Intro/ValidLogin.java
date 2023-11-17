@@ -19,7 +19,7 @@ import com.textadventure.game.PythonTextAdventure;
 public class ValidLogin extends VisWindow {
 
 
-    GameData gameData;
+    static GameData gameData;
     VisValidatableTextField user;
 
     private LoginCallback loginCallback;
@@ -63,7 +63,7 @@ public class ValidLogin extends VisWindow {
             @Override
             public void changed(ChangeEvent event, Actor actor) {
                 Dialogs.showOKDialog(getStage(), "", "Success!");
-                signIn();
+
                 gameData.setPlayerName(user.getText());
                 gameData.setSceneDone(true);
 
@@ -71,6 +71,8 @@ public class ValidLogin extends VisWindow {
 
                 Gdx.app.log("Login","Logged in as: " + gameData.getPlayerName());
                 Gdx.app.log("Login","Scene status: " + gameData.getSceneDone());
+
+                Gdx.app.log("Login","playerName: " + getPlayerName());
 
                 DataSaver.saveGameData(gameData);
             }
@@ -97,6 +99,7 @@ public class ValidLogin extends VisWindow {
         setSize(getWidth() + 60, getHeight());
         setPosition(-250, -30);
 
+
     }
 
     public void setLoginCallback(LoginCallback callback) {
@@ -105,7 +108,11 @@ public class ValidLogin extends VisWindow {
 
     private void signIn() {
         if(loginCallback != null) {
-            loginCallback.OnSignIn(user.getText());
+            loginCallback.OnSignIn();
         }
+    }
+
+    public static String getPlayerName() {
+        return gameData.getPlayerName();
     }
 }

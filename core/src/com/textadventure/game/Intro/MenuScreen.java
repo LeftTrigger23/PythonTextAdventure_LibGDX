@@ -12,6 +12,7 @@ import com.textadventure.game.BaseClasses.BaseScreen;
 import com.textadventure.game.PythonTextAdventure;
 
 public class MenuScreen extends BaseScreen {
+    ValidLogin validLogin;
     @Override
     public void initialize() {
 
@@ -25,6 +26,10 @@ public class MenuScreen extends BaseScreen {
         title.loadTexture("titles/game_title.png");
         title.centerAtPosition(400, 300);
         background.addActor(title);
+
+
+
+        Gdx.app.log("MenuScreen", "playerName: " + validLogin.getPlayerName());
 
         TextButton startButton = new TextButton("Start", BaseGame.textButtonStyle);
 

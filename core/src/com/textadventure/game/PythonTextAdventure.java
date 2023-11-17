@@ -19,7 +19,7 @@ public class PythonTextAdventure extends BaseGame {
     public void dispose() {
         super.dispose();
         VisUI.dispose();
-        DataSaver.saveGameData(gameData);
+        //DataSaver.saveGameData(gameData);
     }
 
     public void render() {

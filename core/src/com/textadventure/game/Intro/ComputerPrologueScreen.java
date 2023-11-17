@@ -9,8 +9,8 @@ import com.kotcrab.vis.ui.VisUI;
 import com.textadventure.game.BackgroundAndDialog.Background;
 import com.textadventure.game.BackgroundAndDialog.DialogBox;
 import com.textadventure.game.BaseClasses.BaseActor;
+import com.textadventure.game.BaseClasses.BaseGame;
 import com.textadventure.game.BaseClasses.BaseScreen;
-import com.textadventure.game.GameData;
 import com.textadventure.game.SceneActions.Scene;
 import com.textadventure.game.SceneActions.SceneActions;
 import com.textadventure.game.SceneActions.SceneSegment;
@@ -21,9 +21,8 @@ public class ComputerPrologueScreen extends BaseScreen implements LoginCallback 
     BaseActor continueKey;
     DialogBox dialogBox;
     Background background;
+    ValidLogin validLogin;
 
-    GameData gameData;
-    private ValidLogin validLogin;
 
     public void initialize() {
         background = new Background(0, 0, mainStage);
@@ -50,10 +49,6 @@ public class ComputerPrologueScreen extends BaseScreen implements LoginCallback 
         scene = new Scene();
         mainStage.addActor(scene);
 
-        validLogin = new ValidLogin(gameData);
-        validLogin.setLoginCallback(this);
-
-        gameData = new GameData();
 
         Scene1();
     }
@@ -76,7 +71,7 @@ public class ComputerPrologueScreen extends BaseScreen implements LoginCallback 
 
 
 
-//        textSequence("Hello adventurer! Welcome to Python Text Adventure.");
+        textSequence("Hello " + validLogin.getPlayerName() + "! Welcome to Python Text Adventure.");
 //        textSequence("An exciting world of computers and programming awaits you!");
 //        textSequence("Understanding the fundamentals of computing is essential to unlocking limitless possibilities.");
 //
@@ -87,12 +82,13 @@ public class ComputerPrologueScreen extends BaseScreen implements LoginCallback 
 //        textSequence("An endless opportunity of discovery and innovation lies in the realm of computers and programming.");
 //        textSequence("We cannot wait for you to embark on this journey!");
 
+
         scene.addSegment(new SceneSegment(dialogBox, Actions.hide()));
         scene.addSegment(new SceneSegment(background, Actions.fadeOut(1)));
 
-        scene.addSegment( new SceneSegment(background, Actions.run(() -> Scene2()) ));
+        //scene.addSegment( new SceneSegment(background, Actions.run(() -> Scene2()) ));
 
-        //scene.addSegment(new SceneSegment(background, Actions.run(() -> BaseGame.setActiveScreen(new MenuScreen()))));
+        scene.addSegment(new SceneSegment(background, Actions.run(() -> BaseGame.setActiveScreen(new MenuScreen()))));
 
         scene.start();
     }
@@ -142,12 +138,10 @@ public class ComputerPrologueScreen extends BaseScreen implements LoginCallback 
     }
 
     @Override
-    public void OnSignIn(String playerName) {
-        Gdx.app.log("OnSignIn", "Player signed in with name: " + playerName);
+    public void OnSignIn() {
+        Gdx.app.log("ComputerPrologueScreen", "Player signed in with name: " + validLogin.getPlayerName());
 
-        gameData.setPlayerName(playerName);
-
-        textSequence("Your name is " + gameData.getPlayerName());
+        textSequence("Hello " + validLogin.getPlayerName());
     }
 
     @Override
