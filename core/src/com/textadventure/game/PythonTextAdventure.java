@@ -2,6 +2,8 @@ package com.textadventure.game;
 
 import com.kotcrab.vis.ui.VisUI;
 import com.textadventure.game.BaseClasses.BaseGame;
+import com.textadventure.game.GameDataHandle.DataSaver;
+import com.textadventure.game.GameDataHandle.GameData;
 import com.textadventure.game.Intro.LoginScreen;
 
 
@@ -19,7 +21,6 @@ public class PythonTextAdventure extends BaseGame {
     public void dispose() {
         super.dispose();
         VisUI.dispose();
-        //DataSaver.saveGameData(gameData);
     }
 
     public void render() {

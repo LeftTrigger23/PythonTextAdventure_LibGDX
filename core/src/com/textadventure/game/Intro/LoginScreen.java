@@ -9,7 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.kotcrab.vis.ui.VisUI;
 import com.textadventure.game.BaseClasses.BaseScreen;
-import com.textadventure.game.GameData;
+import com.textadventure.game.GameDataHandle.GameData;
 
 public class LoginScreen extends BaseScreen {
 

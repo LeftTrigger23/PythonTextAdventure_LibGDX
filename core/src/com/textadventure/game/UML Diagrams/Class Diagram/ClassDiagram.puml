@@ -10,11 +10,14 @@
         + resize(int width, int height)
     }
     class PythonTextAdventure {
-        + create()
-        + dispose()
-        + render()
-        + resize(int width, int height)
+        -gameData: GameData
+
+        +create(): void
+        +dispose(): void
+        +render(): void
+        +resize(width: int, height: int): void
     }
+
 
 PythonTextAdventure --|> BaseGame
 
@@ -487,6 +490,30 @@ BaseScreen -|> InputProcessor
         }
 
         StatementsScreen --|> BaseScreen
+
+        class DataSaver {
+            +saveGameData(gameData: GameData): void
+            +loadGameData(gameData: GameData): void
+        }
+
+        DataSaver --|> FileHandle
+        FileHandle --|> Gdx
+        Gdx --|> File
+        DataSaver --|> JsonReader
+        JsonReader --|> JsonValue
+        JsonReader --|> String
+        JsonReader --|> GameData
+
+        class GameData {
+            +playerName: String
+            +sceneDone: boolean
+
+            +GameData()
+            +getPlayerName(): String
+            +setPlayerName(playerName: String): void
+            +getSceneDone(): boolean
+            +setSceneDone(sceneDone: boolean): void
+        }
 
         class FinalSceneScreen {
           +initialize()

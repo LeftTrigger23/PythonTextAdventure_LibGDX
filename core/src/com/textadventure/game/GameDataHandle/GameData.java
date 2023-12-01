@@ -1,4 +1,4 @@
-package com.textadventure.game;
+package com.textadventure.game.GameDataHandle;
 
 public class GameData {
     public String playerName;

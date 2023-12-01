@@ -27,19 +27,22 @@ class BaseScreen {
   }
 
 class ComputerPrologueScreen {
-          - scene: Scene
-          - continueKey: BaseActor
-          - dialogBox: DialogBox
-          - background: Background
+    -scene: Scene
+    -continueKey: BaseActor
+    -dialogBox: DialogBox
+    -background: Background
+    -validLogin: ValidLogin
 
-          + initialize()
-          + cPrologue()
-          + render()
-          + update(dt: float)
-          + keyDown(keyCode: int): boolean
-          + touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
-          + scrolled(amountX: float, amountY: float): boolean
-        }
+    +initialize(): void
+    +textSequence(s: String): void
+    +Scene1(): void
+    +Scene2(): void
+    +update(dt: float): void
+    +keyDown(keyCode: int): boolean
+    +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+    +scrolled(amountX: float, amountY: float): boolean
+    +dispose(): void
+}
 
         ComputerPrologueScreen --|> BaseScreen
 
@@ -60,57 +63,39 @@ class ComputerPrologueScreen {
         CreditScreen --|> BaseScreen
 
         class LoginScreen {
-          - validLogin: ValidLogin
-          - stage: Stage
-          - screenViewport: ScreenViewport
-          - img: Texture
-          - batch: SpriteBatch
+            -validLogin: ValidLogin
+            -stage: Stage
+            -screenViewport: ScreenViewport
+            -img: Texture
+            -batch: SpriteBatch
+            -gameData: GameData
 
-          + LoginScreen()
-          + initialize()
-          + create()
-          + update(dt: float)
-          + show()
-          + render(delta: float)
-          + resize(width: int, height: int)
-          + pause()
-          + resume()
-          + hide()
-          + dispose()
-          + touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
-          + scrolled(amountX: float, amountY: float): boolean
+            +LoginScreen()
+            +initialize(): void
+            +create(): void
+            +update(dt: float): void
+            +show(): void
+            +render(delta: float): void
+            +resize(width: int, height: int): void
+            +pause(): void
+            +resume(): void
+            +hide(): void
+            +dispose(): void
+            +touchCancelled(screenX: int, screenY: int, pointer: int, button: int): boolean
+            +scrolled(amountX: float, amountY: float): boolean
         }
 
         LoginScreen --|> BaseScreen
 
         class ValidLogin {
-          - errLabel: VisLabel
-          - text: String
-          - color: Color
-          - button: VisTextButton
-          - errorMessageLabel: VisLabel
-          - style: String
+            -gameData: GameData
+            -user: VisValidatableTextField
 
-          + ValidLogin()
-          + VisTextButton(text: String)
-          + VisTable(true: boolean)
-          + add(actor: Actor): void
-          + SimpleFormValidator(button: VisTextButton, errorMessageLabel: VisLabel, style: String)
-          + notEmpty(textField: VisValidatableTextField, message: String): void
-          + changed(event: ChangeEvent, actor: Actor): void
+            +ValidLogin(gameData: GameData)
+            +getPlayerName(): String
         }
 
         ValidLogin --|> VisWindow
-        'ValidLogin --> TableUtils
-        'ValidLogin --> VisTextButton
-        'ValidLogin --> VisValidatableTextField
-        'ValidLogin --> VisLabel
-        'ValidLogin --> VisTable
-        'ValidLogin --> SimpleFormValidator
-        'ValidLogin --> ChangeListener
-        'ValidLogin --> Actor
-        'ValidLogin --> Color
-        'ValidLogin --> Dialogs
 
         class MenuScreen {
           +initialize()

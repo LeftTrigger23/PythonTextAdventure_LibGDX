@@ -12,8 +12,8 @@ import com.kotcrab.vis.ui.widget.VisTable;
 import com.kotcrab.vis.ui.widget.VisTextButton;
 import com.kotcrab.vis.ui.widget.VisValidatableTextField;
 import com.kotcrab.vis.ui.widget.VisWindow;
-import com.textadventure.game.DataSaver;
-import com.textadventure.game.GameData;
+import com.textadventure.game.GameDataHandle.DataSaver;
+import com.textadventure.game.GameDataHandle.GameData;
 import com.textadventure.game.PythonTextAdventure;
 
 public class ValidLogin extends VisWindow {
@@ -21,8 +21,6 @@ public class ValidLogin extends VisWindow {
 
     static GameData gameData;
     VisValidatableTextField user;
-
-    private LoginCallback loginCallback;
 
     public ValidLogin(GameData gameData) {
         super("Login");
@@ -100,16 +98,6 @@ public class ValidLogin extends VisWindow {
         setPosition(-250, -30);
 
 
-    }
-
-    public void setLoginCallback(LoginCallback callback) {
-        this.loginCallback = callback;
-    }
-
-    private void signIn() {
-        if(loginCallback != null) {
-            loginCallback.OnSignIn();
-        }
     }
 
     public static String getPlayerName() {

@@ -1,7 +1,5 @@
 package com.textadventure.game.Intro;
 
-
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
@@ -15,7 +13,7 @@ import com.textadventure.game.SceneActions.Scene;
 import com.textadventure.game.SceneActions.SceneActions;
 import com.textadventure.game.SceneActions.SceneSegment;
 
-public class ComputerPrologueScreen extends BaseScreen implements LoginCallback {
+public class ComputerPrologueScreen extends BaseScreen {
 
     Scene scene;
     BaseActor continueKey;
@@ -135,13 +133,6 @@ public class ComputerPrologueScreen extends BaseScreen implements LoginCallback 
     @Override
     public boolean scrolled(float amountX, float amountY) {
         return false;
-    }
-
-    @Override
-    public void OnSignIn() {
-        Gdx.app.log("ComputerPrologueScreen", "Player signed in with name: " + validLogin.getPlayerName());
-
-        textSequence("Hello " + validLogin.getPlayerName());
     }
 
     @Override
