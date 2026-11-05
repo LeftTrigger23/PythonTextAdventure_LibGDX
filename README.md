@@ -7,7 +7,7 @@ A Java and LibGDX game for middle and high school students. Restore a trail stat
 - Distinguish strings from integers to open a vault.
 - Use division to share power between two robots.
 
-The current edition lives in [trail-station/](trail-station/).
+Open [trail-station/](trail-station/) in Android Studio to work on the game.
 
 ## macOS desktop
 
@@ -36,7 +36,3 @@ The Android build was installed and played on a Pixel 7. The APK and 64-bit nati
 ## Artwork
 
 Backgrounds use photography. See [photo credits and source links](trail-station/assets/adventure/PHOTO-CREDITS.txt).
-
-## Original LibGDX project
-
-The earlier work-in-progress edition remains at the repository root. Open [trail-station/](trail-station/) in Android Studio to work on the current edition.
