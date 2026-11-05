@@ -1,0 +1,23 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+sourceSets.main.java.srcDir '../core/src'
+sourceSets.main.resources.srcDir '../assets'
+
+dependencies {
+    implementation 'com.badlogicgames.gdx:gdx-backend-lwjgl3:1.13.1'
+    implementation 'com.badlogicgames.gdx:gdx-freetype:1.13.1'
+    implementation 'com.kotcrab.vis:vis-ui:1.5.2'
+    runtimeOnly 'com.badlogicgames.gdx:gdx-platform:1.13.1:natives-desktop'
+    runtimeOnly 'com.badlogicgames.gdx:gdx-freetype-platform:1.13.1:natives-desktop'
+}
+
+application {
+    mainClass = 'com.textadventure.game.MacLauncher'
+    applicationDefaultJvmArgs = ['-XstartOnFirstThread']
+}
