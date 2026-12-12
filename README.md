@@ -36,3 +36,12 @@ The Android build was installed and played on a Pixel 7. The APK and 64-bit nati
 ## Artwork
 
 Backgrounds use photography. See [photo credits and source links](trail-station/assets/adventure/PHOTO-CREDITS.txt).
+
+## Earlier version
+
+The original 2023 edition (more lesson screens, a save system and UML class/sequence diagrams) used to sit at the repository root. It was removed to leave one copy of the game. It is kept in history under the tag `legacy-2023`:
+
+```sh
+git checkout legacy-2023 -- core/src/com/textadventure/game/UML\ Diagrams   # restore one folder
+git switch --detach legacy-2023                                               # browse the whole old tree
+```
