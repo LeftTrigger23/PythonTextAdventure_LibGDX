@@ -39,6 +39,8 @@ Backgrounds use photography. See [photo credits and source links](trail-station/
 
 ## Earlier version
 
+The original goal, three-stage content plan, flowcharts and 2023 findings (including why running real Python was dropped) are in [docs/design-2023](docs/design-2023/README.md).
+
 The original 2023 edition (more lesson screens, a save system and UML class/sequence diagrams) used to sit at the repository root. It was removed to leave one copy of the game. It is kept in history under the tag `legacy-2023`:
 
 ```sh
