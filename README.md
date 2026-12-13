@@ -1,5 +1,26 @@
 # Python Text Adventure · Trail Station
 
+> **Moving to Godot.** Trail Station is being rebuilt in Godot 4 as
+> **[Pyventure Quest](https://github.com/LeftTrigger23/pyventure-quest)**.
+> This repository stays public as the reference version; new work happens there.
+>
+> **Why move?**
+> - **From menus to an adventure.** The game is growing from a menu-and-text
+>   game into a 2D top-down pixel-art adventure: walk around, talk to
+>   characters, and solve Python challenges along the way.
+> - **Built-in 2D tools.** Godot comes with tile maps, sprite animation, a UI
+>   system and touch input, which this kind of game needs and which LibGDX
+>   leaves you to build yourself.
+> - **One project, more platforms.** The same Godot project exports to
+>   Windows, macOS, Android and iOS, with a web version possible later so
+>   students can play in a browser.
+> - **Easier to open.** Godot is free and open source, and the project opens
+>   in its editor without a Java, Gradle or Android Studio setup.
+>
+> The four missions here (`print()`, variable names, strings vs. integers,
+> division) carry over, and the [2023 design docs](docs/design-2023/) still
+> set the order of later topics.
+
 A Java and LibGDX game for middle and high school students. Restore a trail station by solving short Python puzzles. Each mission gives a hint after a wrong answer and explains the Python concept with an example after a correct answer.
 
 - Signal the beacon with `print()`.
