@@ -18,7 +18,7 @@ cd trail-station
 ./gradlew -p mac-build run
 ```
 
-Click a choice or press its number. In the prologue, click the C icon or press C to advance.
+Click a choice or press its number. In the prologue, click the text panel or press C, Space or Enter: the first press finishes the typing, the next one turns the page. Esc returns to the main menu from the prologue, the missions and the credits. After a correct answer, **Next mission** goes straight to the next unsolved mission; the bar at the top shows your skills so far.
 
 ## Android
 

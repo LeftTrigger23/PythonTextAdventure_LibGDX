@@ -19,6 +19,8 @@ public abstract class BaseGame extends Game {
     private static BaseGame game;
     public static Label.LabelStyle labelStyle;
     public static Label.LabelStyle labelStyle1;
+    /** Same font without the drop shadow, for dark text on bright buttons. */
+    public static Label.LabelStyle plainLabelStyle;
     public static TextButton.TextButtonStyle textButtonStyle;
 
     public BaseGame() {
@@ -39,15 +41,20 @@ public abstract class BaseGame extends Game {
         FreeTypeFontParameter fontParameters = new FreeTypeFontParameter();
         fontParameters.size = 48;
         fontParameters.color = Color.WHITE;
-        fontParameters.borderWidth = 2;
-        fontParameters.borderColor = Color.BLACK;
-        fontParameters.borderStraight = true;
+        fontParameters.shadowOffsetX = 0;
+        fontParameters.shadowOffsetY = 2;
+        fontParameters.shadowColor = new Color(0, 0, 0, 0.55f);
         fontParameters.minFilter = TextureFilter.Linear;
         fontParameters.magFilter = TextureFilter.Linear;
 
         BitmapFont customFont = fontGenerator.generateFont(fontParameters);
         labelStyle = new Label.LabelStyle();
         labelStyle.font = customFont;
+
+        fontParameters.shadowOffsetY = 0;
+        fontParameters.shadowColor = Color.CLEAR;
+        plainLabelStyle = new Label.LabelStyle();
+        plainLabelStyle.font = fontGenerator.generateFont(fontParameters);
 
         FreeTypeFontGenerator fontGenerator1 = new FreeTypeFontGenerator(Gdx.files.internal("fonts/ChrustyRock.ttf"));
 

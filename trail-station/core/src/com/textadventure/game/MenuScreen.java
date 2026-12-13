@@ -2,6 +2,8 @@ package com.textadventure.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input.Keys;
+import com.badlogic.gdx.scenes.scene2d.ui.Button;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
 
 public class MenuScreen extends BaseScreen {
     @Override
@@ -9,18 +11,28 @@ public class MenuScreen extends BaseScreen {
         AdventureUi.fit(this);
         AdventureUi.backdrop(this, "menu");
 
-        uiTable.add(AdventureUi.label("Python Text Adventure", 0.85f, true)).padBottom(8);
+        String player = PythonTextAdventure.playerName == null ? "Explorer" : PythonTextAdventure.playerName;
+
+        uiTable.add(AdventureUi.kicker("PYTHON TEXT ADVENTURE", AdventureUi.ACCENT));
         uiTable.row();
-        uiTable.add(AdventureUi.label("A story where Python helps you solve puzzles.", 0.43f, false)).padBottom(26);
+        uiTable.add(AdventureUi.label("Trail Station", 1.15f, true)).padTop(2);
         uiTable.row();
-        addOption("1. Start adventure", () -> keyDown(Keys.NUM_1));
-        addOption("2. Credits", () -> keyDown(Keys.NUM_2));
-        addOption("3. Quit", () -> keyDown(Keys.NUM_3));
-        uiTable.add(AdventureUi.label("CLICK OR PRESS A NUMBER", 0.35f, false)).padTop(12);
+        uiTable.add(AdventureUi.label("Restore the station with Python, one puzzle at a time.", 0.40f,
+                AdventureUi.MUTED)).padBottom(30);
+        uiTable.row();
+        addOption(AdventureUi.button("1", "Start adventure", null, null, AdventureUi.Kind.PRIMARY,
+                () -> keyDown(Keys.NUM_1)));
+        addOption(AdventureUi.button("2", "Credits", () -> keyDown(Keys.NUM_2)));
+        addOption(AdventureUi.button("3", "Quit", null, null, AdventureUi.Kind.QUIET, () -> keyDown(Keys.NUM_3)));
+        Label welcome = AdventureUi.label("Playing as " + player, 0.34f, AdventureUi.MUTED);
+        welcome.setEllipsis(true);
+        uiTable.add(welcome).width(400).padTop(14);
+        uiTable.row();
+        uiTable.add(AdventureUi.keyHints("1-3", "Choose", "ENTER", "Start")).padTop(26);
     }
 
-    private void addOption(String text, Runnable select) {
-        uiTable.add(AdventureUi.button(text, select)).size(440, 48).padBottom(8);
+    private void addOption(Button button) {
+        uiTable.add(button).size(400, 52).padBottom(10);
         uiTable.row();
     }
 
@@ -28,17 +40,19 @@ public class MenuScreen extends BaseScreen {
     public boolean keyDown(int keyCode) {
         switch (keyCode) {
             case Keys.NUM_1:
+            case Keys.NUMPAD_1:
             case Keys.ENTER:
             case Keys.S:
                 BaseGame.setActiveScreen(new ComputerPrologue());
                 break;
             case Keys.NUM_2:
+            case Keys.NUMPAD_2:
             case Keys.C:
                 BaseGame.setActiveScreen(new CreditScreen());
                 break;
             case Keys.NUM_3:
+            case Keys.NUMPAD_3:
             case Keys.Q:
-            case Keys.ESCAPE:
                 Gdx.app.exit();
                 break;
             default:

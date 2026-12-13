@@ -21,3 +21,29 @@ application {
     mainClass = 'com.textadventure.game.MacLauncher'
     applicationDefaultJvmArgs = ['-XstartOnFirstThread']
 }
+
+// Automated playthrough: plays every screen with keyboard and mouse, saves a screenshot after
+// each step to build/playtest/, and prints FAIL lines for anything unexpected.
+// Run with: ./gradlew -p mac-build playtest   (opens a window for about two minutes)
+sourceSets {
+    playtest {
+        java.srcDir 'src/playtest/java'
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+    }
+}
+
+tasks.register('playtest', JavaExec) {
+    group = 'verification'
+    description = 'Plays through every screen and saves screenshots to build/playtest.'
+    classpath = sourceSets.playtest.runtimeClasspath
+    mainClass = 'com.textadventure.game.PlayTest'
+    jvmArgs '-XstartOnFirstThread'
+    workingDir = file('../assets')
+    def out = layout.buildDirectory.dir('playtest').get().asFile
+    args out.absolutePath
+    doFirst {
+        delete out
+        out.mkdirs()
+    }
+}

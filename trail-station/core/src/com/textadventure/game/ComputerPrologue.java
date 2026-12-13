@@ -2,6 +2,10 @@ package com.textadventure.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Touchable;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
@@ -10,41 +14,50 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 public class ComputerPrologue extends BaseScreen {
 
     Scene scene;
-    BaseActor continueKey;
+    Actor continueKey;
     DialogBox dialogBox;
-    BaseActor background;
+    Actor background;
 
     public void initialize() {
         AdventureUi.fit(this);
         background = AdventureUi.backdrop(this, "prologue");
-        background.setOpacity(0);
-        BaseActor.setWorldBounds(background);
+        background.getColor().a = 0;
 
         dialogBox = new DialogBox(0, 0, uiStage, true);
         dialogBox.setDialogSize(640, 190);
-        dialogBox.setFontScale(0.55f);
-        dialogBox.reserveBottomSpace(20);
+        dialogBox.setFontScale(0.52f);
+        dialogBox.reserveBottomSpace(30);
         dialogBox.setVisible(false);
-
-        uiTable.add(AdventureUi.label("The adventure begins", 0.82f, true)).padBottom(14);
-        uiTable.row();
-        uiTable.add(dialogBox).size(640, 190).padBottom(10);
-        uiTable.row();
-        uiTable.add(AdventureUi.label("CLICK THE C ICON OR PRESS C TO CONTINUE", 0.35f, false));
-
-        continueKey = new BaseActor(0, 0, uiStage);
-        continueKey.loadTexture("buttons/key-C.png");
-        continueKey.setSize(32, 32);
-        continueKey.setVisible(false);
-
-        dialogBox.addActor(continueKey);
-        continueKey.setPosition(dialogBox.getWidth() - continueKey.getWidth() - 8, 8);
-        continueKey.addListener(new ClickListener() {
+        // The whole panel is the continue button, so it works with a mouse or a touch screen.
+        dialogBox.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                ComputerPrologue.this.keyDown(Input.Keys.C);
+                advance();
             }
         });
+
+        uiTable.add(AdventureUi.kicker("PROLOGUE", AdventureUi.ACCENT));
+        uiTable.row();
+        uiTable.add(AdventureUi.label("The adventure begins", 0.78f, true)).padBottom(14);
+        uiTable.row();
+        uiTable.add(dialogBox).size(640, 190).padBottom(18);
+        uiTable.row();
+        uiTable.add(AdventureUi.keyHints("C / SPACE / CLICK", "Continue", "ESC", "Main menu")).padTop(4);
+
+        Table chip = new Table();
+        chip.setBackground(AdventureUi.panel("continue", 9, 1, Color.valueOf("38BDF826"),
+                Color.valueOf("38BDF899"), 10, 4));
+        chip.add(AdventureUi.label("Continue", 0.30f, AdventureUi.ACCENT)).padRight(8);
+        Table cap = new Table();
+        cap.setBackground(AdventureUi.keycap());
+        cap.add(AdventureUi.label("C", 0.26f, AdventureUi.TEXT)).pad(0, 2, 0, 2);
+        chip.add(cap);
+        chip.pack();
+        chip.setTouchable(Touchable.disabled);
+        chip.setVisible(false);
+        continueKey = chip;
+        dialogBox.addActor(continueKey);
+        continueKey.setPosition(dialogBox.getWidth() - continueKey.getWidth() - 14, 12);
 
         scene = new Scene();
         mainStage.addActor(scene);
@@ -83,13 +96,22 @@ public class ComputerPrologue extends BaseScreen {
     }
 
     public boolean keyDown(int keyCode) {
-
-        if (keyCode == Input.Keys.C && continueKey.isVisible()) {
-            scene.loadNextSegment();
+        if (keyCode == Input.Keys.C || keyCode == Input.Keys.SPACE || keyCode == Input.Keys.ENTER) {
+            advance();
             return true;
         }
-
+        if (keyCode == Input.Keys.ESCAPE) {
+            BaseGame.setActiveScreen(new MenuScreen());
+            return true;
+        }
         return false;
+    }
+
+    /** Finishes the text being typed, or moves to the next page once the text is complete. */
+    private void advance() {
+        if (dialogBox.isVisible()) {
+            scene.loadNextSegment();
+        }
     }
 
     @Override

@@ -1,12 +1,8 @@
 package com.textadventure.game;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.NinePatch;
 import com.badlogic.gdx.scenes.scene2d.Touchable;
 import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.utils.NinePatchDrawable;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.utils.Align;
@@ -14,7 +10,6 @@ import com.badlogic.gdx.utils.Align;
 public class DialogBox extends BaseActor {
 
     private static final float PADDING = 24;
-    private static NinePatchDrawable adventurePanel;
     private final Label dialogLabel;
     private Image panel;
     private Label exampleLabel;
@@ -28,17 +23,12 @@ public class DialogBox extends BaseActor {
     public DialogBox(float x, float y, Stage stage, boolean adventureStyle) {
         super(x, y, stage);
         if (adventureStyle) {
-            if (adventurePanel == null) {
-                Texture texture = new Texture(Gdx.files.internal("dialog_boxes/adventure-panel.png"));
-                texture.setFilter(Texture.TextureFilter.Linear, Texture.TextureFilter.Linear);
-                adventurePanel = new NinePatchDrawable(new NinePatch(texture, 18, 18, 18, 18));
-            }
-            panel = new Image(adventurePanel);
+            panel = new Image(AdventureUi.card());
             panel.setTouchable(Touchable.disabled);
             addActor(panel);
             setSize(640, 150);
 
-            exampleLabel = AdventureUi.label("", 0.43f, true);
+            exampleLabel = AdventureUi.label("", 0.43f, AdventureUi.CODE);
             exampleLabel.setAlignment(Align.left);
             exampleLabel.setTouchable(Touchable.disabled);
             exampleLabel.setVisible(false);
